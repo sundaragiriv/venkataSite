@@ -1,4 +1,5 @@
 ---
+import Wordmark from '../../components/Wordmark.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PinnedPhoto from '../../components/brand/PinnedPhoto.astro';
 import AmbientField from '../../components/brand/AmbientField.astro';
@@ -10,11 +11,11 @@ const d0 = DOMAINS.find(d => d.id === 'd0')!;
 const courseLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: 'Architect Zero — CCA Foundations',
+  name: 'architectZERO — CCA Foundations',
   description: 'A free LMS series preparing engineers for Anthropic\'s Claude Certified Architect exam. 114 lessons across 7 domains, 108 practice questions, 90 flashcards.',
   provider: {
     '@type': 'EducationalOrganization',
-    name: 'Architect Zero',
+    name: 'architectZERO',
     url: 'https://venkata.info/architect-zero/',
   },
   inLanguage: 'en',
@@ -30,7 +31,7 @@ const courseLd = {
 ---
 
 <BaseLayout
-  title="Architect Zero — CCA Foundations Dashboard"
+  title="architectZERO — CCA Foundations Dashboard"
   description="Free LMS for the Claude Certified Architect exam. 114 lessons, 108 quiz questions, 90 flashcards. Progress syncs across devices."
   jsonLd={courseLd}
 >
@@ -40,7 +41,7 @@ const courseLd = {
   <div class="dash-platform-band">
     <span class="dash-band-segment dash-band-channel">
       <span class="dash-band-dot"></span>
-      Architect Zero
+      <Wordmark size="20px" />
     </span>
     <span class="dash-band-sep">//</span>
     <span class="dash-band-segment">CCA SERIES · 01</span>
@@ -153,6 +154,30 @@ const courseLd = {
     </a>
   </div>
 
+  <details class="dash-install">
+    <summary>Put architectZERO on your phone's home screen</summary>
+    <div class="dash-install-grid">
+      <div>
+        <h3>iPhone or iPad</h3>
+        <ol>
+          <li>Open <strong>venkata.info/architect-zero/</strong> in Safari</li>
+          <li>Tap the <strong>Share</strong> button (square with arrow up)</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong></li>
+          <li>Tap <strong>Add</strong> in the top right</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <ol>
+          <li>Open <strong>venkata.info/architect-zero/</strong> in Chrome</li>
+          <li>Tap the menu (<strong>⋮</strong>) in the top right</li>
+          <li>Tap <strong>Install app</strong> (or <strong>Add to Home Screen</strong>)</li>
+          <li>Confirm <strong>Install</strong></li>
+        </ol>
+      </div>
+    </div>
+  </details>
+
 </div>
 </BaseLayout>
 
@@ -264,6 +289,14 @@ const courseLd = {
 .dash-domain-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 6px; overflow: hidden; }
 .dash-domain-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
 .dash-domain-pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
+
+/* INSTALL */
+.dash-install { margin-top: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+.dash-install summary { padding: 18px 24px; font-weight: 600; color: var(--text); cursor: pointer; }
+.dash-install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 48px; padding: 4px 24px 24px; }
+.dash-install h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--text); }
+.dash-install ol { margin: 0; padding-left: 20px; list-style: decimal; font-size: 15px; line-height: 1.8; color: var(--subtle); }
+.dash-install strong { color: var(--text); font-weight: 600; }
 
 /* QUICK GRID */
 .dash-quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

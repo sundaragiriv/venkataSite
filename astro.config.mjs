@@ -18,9 +18,9 @@ export default defineConfig({
       VitePWA({
         registerType: 'autoUpdate',
         manifest: {
-          name: 'Architect Zero',
-          short_name: 'Architect Zero',
-          description: 'Architect Zero — an LMS platform for technical certifications. First series: Claude Certified Architect (CCA) exam prep.',
+          name: 'architectZERO',
+          short_name: 'architectZERO',
+          description: 'architectZERO — an LMS platform for technical certifications. First series: Claude Certified Architect (CCA) exam prep.',
           theme_color: '#060F1F',
           background_color: '#060F1F',
           display: 'standalone',

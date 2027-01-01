@@ -1,0 +1,47 @@
+---
+import PinnedPhoto from './PinnedPhoto.astro';
+import { PLATFORM_URL, YOUTUBE_URL } from '../../lib/platform';
+---
+
+<section id="architectzero" class="brand-wrap brand-section">
+  <div class="intro">
+    <div class="photo">
+      <PinnedPhoto src="/architect-zero-mascot.webp" alt="The architectZERO mascot in a white helmet and hooded jacket, arms crossed, inside a blue and orange neon ring"
+        width={1000} height={1000} tilt={-2.5} />
+    </div>
+    <div class="intro-copy">
+      <span class="eyebrow">Where I teach</span>
+      <h2><img src="/brand/architectzero-logo.webp" alt="architectZERO" width="800" height="700" loading="lazy" decoding="async" /></h2>
+      <p class="hand">"I learn it. I teach it. You master it."</p>
+      <p class="copy">
+        architectZERO is the free learning platform I am building. The first
+        series prepares you for the Claude Certified Architect exam, and anyone
+        can start from zero.
+      </p>
+      <dl class="counts">
+        <div><dt>Lessons</dt><dd>114</dd></div>
+        <div><dt>Practice questions</dt><dd>108</dd></div>
+        <div><dt>Flashcards</dt><dd>90</dd></div>
+      </dl>
+      <div class="actions">
+        <a href={PLATFORM_URL} class="btn-primary">Start learning &rarr;</a>
+        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" class="text-link">YouTube channel &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <p class="soon"><span class="hand">Coming soon</span><span>My videos and shorts, collected on one page.</span></p>
+</section>
+
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; gap: 56px 80px; }
+  .intro-copy { display: flex; flex-direction: column; gap: 22px; }
+  .intro-copy .eyebrow, .hand { margin: 0; }
+  .intro-copy h2 { line-height: 0; }
+  .intro-copy h2 img { width: min(100%, 400px); height: auto; margin-left: -10px; }
+  .counts { display: flex; flex-wrap: wrap; gap: 16px 44px; margin: 0; }
+  .counts div { display: flex; flex-direction: column-reverse; }
+  .counts dt { font-size: 16px; color: var(--subtle); }
+  .counts dd { margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 1; color: var(--brand); }
+  .soon { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin: 64px 0 0; padding: 18px 0; border-block: 1px solid var(--rule); font-size: 18px; color: var(--subtle); }
+  @media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } .photo { max-width: 380px; } }
+</style>

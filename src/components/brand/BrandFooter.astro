@@ -1,5 +1,7 @@
 ---
 import SocialIcons from '../SocialIcons.astro';
+import Wordmark from '../Wordmark.astro';
+import { PLATFORM_URL } from '../../lib/platform';
 ---
 
 <footer class="brand-footer">
@@ -27,9 +29,9 @@ import SocialIcons from '../SocialIcons.astro';
 
   <div class="footer-bottom">
     <div class="footer-logo">
-      <a href="/">VENKATA.INFO</a>
+      <a href="/">VENKATA<span class="footer-logo-accent">.INFO</span></a>
       <span class="footer-logo-sep">||</span>
-      <a href="/architect-zero/">ARCHITECT <span class="footer-logo-accent">ZERO</span></a>
+      <a href={PLATFORM_URL} aria-label="architectZERO"><Wordmark size="24px" /></a>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="/privacy/">Privacy</a>
@@ -109,7 +111,7 @@ import SocialIcons from '../SocialIcons.astro';
   .newsletter-msg[data-state='err'] { color: var(--signal); }
   .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-block: 24px 36px; border-top: 1px solid var(--rule); font-size: 16px; color: var(--subtle); }
   .footer-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-family: var(--font-display); font-size: 24px; color: var(--text); }
-  .footer-logo a { display: inline-flex; align-items: center; gap: .25em; min-height: 44px; }
+  .footer-logo a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-logo-sep { color: var(--rule-strong); }
   .footer-logo-accent { color: var(--pencil); }
   .footer-links { display: flex; flex-wrap: wrap; gap: 0 26px; }

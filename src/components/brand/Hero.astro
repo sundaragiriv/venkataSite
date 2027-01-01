@@ -1,5 +1,6 @@
 ---
 import PinnedPhoto from './PinnedPhoto.astro';
+import Wordmark from '../Wordmark.astro';
 ---
 
 <section class="brand-wrap hero">
@@ -18,20 +19,18 @@ import PinnedPhoto from './PinnedPhoto.astro';
       <li class="tag-blue">25 YRS // PRODUCTION</li>
       <li class="tag-gold">SAP S/4HANA</li>
       <li class="tag-rose">CCA // CANDIDATE</li>
-      <li class="tag-plain">ARCHITECT // ZERO</li>
     </ul>
     <div class="actions">
-      <a href="/architect-zero/" class="btn-primary">Open Architect Zero &rarr;</a>
-      <a href="#story" class="text-link">Read The Thesis &rarr;</a>
+      <a href="#expertise" class="btn-primary">See my expertise &rarr;</a>
+      <a href="/contact/" class="text-link">Get in touch &rarr;</a>
     </div>
   </div>
   <figure class="hero-photo">
-    <PinnedPhoto src="/Avatar.jpeg" alt="Venkata Sundaragiri — creator of Architect Zero" width={800} height={800}
+    <PinnedPhoto src="/Avatar.jpeg" alt="Venkata Sundaragiri — creator of architectZERO" width={800} height={800}
       ratio="4 / 5" focus="62% 20%" tilt={2.5} eager />
     <figcaption>
       <span class="hand">Venkata Sundaragiri</span>
-      <span class="caption-mono">Architect Zero · Creator</span>
-      <span class="caption-mono">SIGNAL // CCA-01 LIVE</span>
+      <span class="caption-mono creator">Creator of <Wordmark size="26px" /></span>
     </figcaption>
   </figure>
 </section>
@@ -49,6 +48,7 @@ import PinnedPhoto from './PinnedPhoto.astro';
   .hero-photo { margin: 0; }
   .hero-photo figcaption { display: flex; flex-direction: column; gap: 6px; padding: 26px 0 0 12px; }
   .caption-mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--subtle); }
+  .creator { display: flex; align-items: center; gap: 12px; }
   @media (max-width: 820px) {
     .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
     .hero-photo { max-width: 410px; }
