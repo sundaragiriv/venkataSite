@@ -1,11 +1,12 @@
 ---
 /** Home page header. */
+import SiteLogo from '../SiteLogo.astro';
 import Wordmark from '../Wordmark.astro';
 ---
 
 <header id="navbar" class="brand-nav">
   <div class="brand-wrap nav-row">
-    <a href="/" class="wordmark">VENKATA<span>.INFO</span></a>
+    <a href="/" class="wordmark" aria-label="venkata.info home"><SiteLogo size="32px" /></a>
     <button id="navMenuButton" class="nav-toggle" type="button" aria-controls="brandNavLinks" aria-expanded="false">Menu</button>
     <nav id="brandNavLinks" class="nav-links" aria-label="Main">
       <a href="#story">Story</a>

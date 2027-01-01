@@ -1,4 +1,5 @@
 ---
+import SiteLogo from '../SiteLogo.astro';
 import SocialIcons from '../SocialIcons.astro';
 import Wordmark from '../Wordmark.astro';
 import { PLATFORM_URL } from '../../lib/platform';
@@ -29,7 +30,7 @@ import { PLATFORM_URL } from '../../lib/platform';
 
   <div class="footer-bottom">
     <div class="footer-logo">
-      <a href="/">VENKATA<span class="footer-logo-accent">.INFO</span></a>
+      <a href="/" aria-label="venkata.info home"><SiteLogo size="27px" /></a>
       <span class="footer-logo-sep">||</span>
       <a href={PLATFORM_URL} aria-label="architectZERO"><Wordmark size="24px" /></a>
     </div>
@@ -113,7 +114,6 @@ import { PLATFORM_URL } from '../../lib/platform';
   .footer-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-family: var(--font-display); font-size: 24px; color: var(--text); }
   .footer-logo a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-logo-sep { color: var(--rule-strong); }
-  .footer-logo-accent { color: var(--pencil); }
   .footer-links { display: flex; flex-wrap: wrap; gap: 0 26px; }
   .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-links a:hover, .footer-logo a:hover { color: var(--brand); }
