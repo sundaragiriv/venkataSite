@@ -1,83 +1,64 @@
 ---
+// Illustrative progress for the sample panel, as on the previous design.
+const domains = [
+  ['D0 - AI & Claude Foundations', 100, '#06b6d4'],
+  ['D1 - Agentic Architecture - 27%', 60, '#6366f1'],
+  ['D2 - Tool Design & MCP - 18%', 40, '#8b5cf6'],
+  ['D3 - Claude Code - 20%', 20, '#10b981'],
+  ['D4 - Prompt Engineering - 20%', 0, '#f59e0b'],
+  ['D5 - Context & Reliability - 15%', 0, '#ef4444'],
+] as const;
 ---
 
-<section id="app" class="brand-section">
-  <div class="section-header reveal">
-    <div class="section-eyebrow">First series live</div>
-    <div class="section-title">CCA SERIES<br /><span>ON ARCHITECT ZERO</span></div>
-  </div>
-
-  <div class="app-feature reveal">
-    <div>
-      <div class="hero-statement" style="font-size:15px;max-width:480px;margin-bottom:28px;">
+<section id="app" class="brand-wrap brand-section study">
+  <span class="eyebrow">First series live</span>
+  <h2>CCA series <em>on Architect Zero</em></h2>
+  <div class="study-grid">
+    <div class="study-copy">
+      <p class="copy">
         Architect Zero is an LMS for technical certifications. The first series
         prepares you for the Claude Certified Architect exam &mdash; 114 lessons,
         108 practice questions, 90 flashcards, cloud progress sync, and an XP
         loop. Future series will follow.
-      </div>
-      <div class="hero-chips" style="margin-bottom:28px;">
-        <span class="chip chip-electric">128 Study Pages</span>
-        <span class="chip chip-signal">108 Questions</span>
-        <span class="chip chip-gold">90 Flashcards</span>
-        <span class="chip chip-muted">Progress</span>
-        <span class="chip chip-muted">XP System</span>
-        <span class="chip chip-muted">Free</span>
-      </div>
-      <a href="/architect-zero/" class="btn-primary" style="width:fit-content;margin-bottom:12px;">
-        Open Study App
-      </a>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;">
-        Open on mobile, then add Architect Zero to your home screen.
-      </div>
+      </p>
+      <ul class="tags">
+        <li class="tag-blue">128 Study Pages</li>
+        <li class="tag-rose">108 Questions</li>
+        <li class="tag-gold">90 Flashcards</li>
+        <li class="tag-plain">Progress</li>
+        <li class="tag-plain">XP System</li>
+        <li class="tag-plain">Free</li>
+      </ul>
+      <div class="actions"><a href="/architect-zero/" class="btn-primary">Open Study App</a></div>
+      <p class="note">Open on mobile, then add Architect Zero to your home screen.</p>
     </div>
-
-    <div class="app-mockup">
-      <div class="app-mockup-header">
-        <div class="app-mockup-title">CCA STUDY</div>
-        <div class="app-mockup-badge">V1 LIVE</div>
-      </div>
-      <div class="app-domain" style="border-left-color:#06b6d4">
-        <div>
-          <div class="app-domain-name">D0 - AI & Claude Foundations</div>
-          <div class="app-pbar"><div class="app-pbar-fill" style="width:100%;background:#06b6d4"></div></div>
-        </div>
-        <div class="app-domain-pct" style="color:#06b6d4">100%</div>
-      </div>
-      <div class="app-domain" style="border-left-color:#6366f1">
-        <div>
-          <div class="app-domain-name">D1 - Agentic Architecture - 27%</div>
-          <div class="app-pbar"><div class="app-pbar-fill" style="width:60%;background:#6366f1"></div></div>
-        </div>
-        <div class="app-domain-pct" style="color:#6366f1">60%</div>
-      </div>
-      <div class="app-domain" style="border-left-color:#8b5cf6">
-        <div>
-          <div class="app-domain-name">D2 - Tool Design & MCP - 18%</div>
-          <div class="app-pbar"><div class="app-pbar-fill" style="width:40%;background:#8b5cf6"></div></div>
-        </div>
-        <div class="app-domain-pct" style="color:#8b5cf6">40%</div>
-      </div>
-      <div class="app-domain" style="border-left-color:#10b981">
-        <div>
-          <div class="app-domain-name">D3 - Claude Code - 20%</div>
-          <div class="app-pbar"><div class="app-pbar-fill" style="width:20%;background:#10b981"></div></div>
-        </div>
-        <div class="app-domain-pct" style="color:#10b981">20%</div>
-      </div>
-      <div class="app-domain" style="border-left-color:#f59e0b">
-        <div>
-          <div class="app-domain-name">D4 - Prompt Engineering - 20%</div>
-          <div class="app-pbar"><div class="app-pbar-fill" style="width:0%;background:#f59e0b"></div></div>
-        </div>
-        <div class="app-domain-pct" style="color:#f59e0b">0%</div>
-      </div>
-      <div class="app-domain" style="border-left-color:#ef4444">
-        <div>
-          <div class="app-domain-name">D5 - Context & Reliability - 15%</div>
-          <div class="app-pbar"><div class="app-pbar-fill" style="width:0%;background:#ef4444"></div></div>
-        </div>
-        <div class="app-domain-pct" style="color:#ef4444">0%</div>
-      </div>
+    <div class="index-card">
+      <div class="panel-head"><h3>CCA Study</h3><span class="badge">V1 LIVE</span></div>
+      <ul class="progress">
+        {domains.map(([name, pct, color]) => (
+          <li>
+            <span>{name}</span><span class="pct">{pct}%</span>
+            <span class="bar" aria-hidden="true"><span style={`width:${pct}%;background:${color}`}></span></span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
+
+<style>
+  /* global.css styles #app as the study app's flex shell; undo that for this section */
+  #app.study { display: block; min-height: 0; }
+  .study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; gap: 48px 80px; margin-top: 44px; }
+  .study-copy { display: flex; flex-direction: column; gap: 24px; }
+  .note { margin: 0; font-size: 16px; color: var(--subtle); }
+  .index-card { transform: rotate(.8deg); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  h3 { margin: 0; font-size: 32px; line-height: 1.1; }
+  .badge { padding: 4px 10px; border: 1px solid var(--brand); border-radius: 4px; font-family: var(--font-mono); font-size: 13px; color: var(--brand); }
+  .progress { margin: 0; padding: 0; list-style: none; }
+  .progress li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 11px 0; font-size: 16px; }
+  .pct { font-family: var(--font-mono); color: var(--subtle); }
+  .bar { grid-column: 1 / -1; height: 4px; background: var(--rule); }
+  .bar span { display: block; height: 100%; }
+</style>

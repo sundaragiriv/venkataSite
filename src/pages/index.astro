@@ -1,5 +1,6 @@
 ---
 import BrandLayout from '../layouts/BrandLayout.astro';
+import BrandNav from '../components/brand/BrandNav.astro';
 import Hero from '../components/brand/Hero.astro';
 import StorySection from '../components/brand/StorySection.astro';
 import BuildingSection from '../components/brand/BuildingSection.astro';
@@ -16,8 +17,8 @@ const personLd = {
   name: 'Venkata Sundaragiri',
   url: 'https://venkata.info',
   image: 'https://venkata.info/Avatar.jpeg',
-  jobTitle: 'Solution Architect, AI Educator',
-  description: '23 years of enterprise architecture; creator of Architect Zero — an LMS for technical certifications.',
+  jobTitle: 'SAP Seasoned Specialist, AI Educator',
+  description: '25 years of enterprise architecture; creator of Architect Zero — an LMS for technical certifications.',
   sameAs: [
     'https://linkedin.com/in/sundaragiri',
     'https://youtube.com/@architectZero-LMS',
@@ -46,6 +47,7 @@ const orgLd = {
 ---
 
 <BrandLayout jsonLd={[personLd, orgLd]}>
+  <BrandNav />
   <Hero />
   <StorySection />
   <BuildingSection />
