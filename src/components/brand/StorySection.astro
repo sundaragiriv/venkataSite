@@ -1,94 +1,43 @@
 ---
+const sides = [
+  {
+    num: '25', tone: 'blue', title: 'Years of enterprise SAP',
+    body: 'S/4HANA migrations, field service, and integrations across BTP, CPI and order to cash. That work taught me what production systems need: reliability, observability, graceful failure and human oversight.',
+  },
+  {
+    num: '0', tone: 'orange', title: 'Where I started again',
+    body: 'In 2026 I went back to the beginning, on purpose, to study for the Claude Certified Architect exam. I teach each lesson the day I learn it, and my family came along: a 13-year-old, a 17-year-old and a non-IT adult. That is Architect Zero.',
+  },
+];
 ---
 
-<section id="story" class="brand-section">
-  <div class="section-header reveal">
-    <div class="section-eyebrow">The Story</div>
-    <div class="section-title">TWO SIDES OF<br /><span>ONE ARCHITECT</span></div>
-  </div>
-
-  <div class="story-grid reveal">
-    <div class="story-half story-half-left">
-      <div class="story-label story-label-bread">Enterprise Foundation</div>
-      <div class="story-num">23</div>
-      <div class="story-heading">The Enterprise Foundation</div>
-      <div class="story-body">
-        Over <strong>23 years</strong> designing and delivering enterprise-scale SAP solutions
-        for global organizations. S/4HANA migrations. Field Service Management.
-        Complex system integrations across BTP, CPI, and OTC processes.<br /><br />
-        This is not a background. This is a <strong>structural advantage</strong>.
-        Every agent system I design and every workflow I architect is built on decades of knowing
-        what production systems actually require: reliability, observability, graceful failure, and human oversight.
-        <br /><br />The enterprise world taught me what AI architects are now learning.
+<section id="story" class="brand-wrap brand-section">
+  <h2>Two sides of <em>one architect</em></h2>
+  <div class="bus">
+    {sides.map((s) => (
+      <div class={`side side-${s.tone}`}>
+        <span class="num" aria-hidden="true">{s.num}</span>
+        <div class="side-copy">
+          <h3><span class="sr-only">{s.num}: </span>{s.title}</h3>
+          <p class="copy">{s.body}</p>
+        </div>
       </div>
-    </div>
-    <div class="story-half story-half-right">
-      <div class="story-label story-label-future">The Future</div>
-      <div class="story-num">0</div>
-      <div class="story-heading">Architect Zero</div>
-      <div class="story-body">
-        In 2026, I started over deliberately. Studying for the
-        <strong>Claude Certified Architect (CCA) Foundations exam</strong>,
-        Anthropic's first official AI architecture certification.<br /><br />
-        But I did not just study quietly. I built a <strong>CCA study app, now available at /architect-zero/</strong>.
-        I launched a <strong>YouTube learning series</strong> to teach every lesson the day I learned it.
-        I brought my family - a 13-year-old, a 17-year-old, and a non-IT adult - along for the ride.<br /><br />
-        <strong>Architect Zero</strong> is the live study system behind that journey:
-        lessons, quizzes, flashcards, progress tracking, and a repeatable path from zero to certified.
-      </div>
-    </div>
-  </div>
-
-  <div class="stats-row reveal">
-    <div class="stat-block">
-      <div class="stat-num" data-counter data-target="23"><span class="stat-value">23</span><span class="stat-affix">+</span></div>
-      <div class="stat-label">Years Enterprise</div>
-    </div>
-    <div class="stat-block">
-      <div class="stat-num" data-counter data-target="1"><span class="stat-affix">#</span><span class="stat-value">1</span></div>
-      <div class="stat-label">CCA Candidate</div>
-    </div>
-    <div class="stat-block">
-      <div class="stat-num" data-counter data-target="128"><span class="stat-value">128</span></div>
-      <div class="stat-label">Study Pages</div>
-    </div>
-    <div class="stat-block">
-      <div class="stat-num" data-counter data-target="0"><span class="stat-value">0</span><span class="stat-affix">+</span></div>
-      <div class="stat-label">Architect Journey</div>
-    </div>
+    ))}
   </div>
 </section>
 
-<script is:inline>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const counters = document.querySelectorAll('[data-counter]');
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-
-  const runCounter = (el) => {
-    if (el.dataset.counted === 'true') return;
-    el.dataset.counted = 'true';
-    const value = el.querySelector('.stat-value');
-    const target = Number(el.dataset.target || value?.textContent || 0);
-    if (!value || reduceMotion) {
-      if (value) value.textContent = String(target);
-      return;
-    }
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min((now - start) / 1200, 1);
-      value.textContent = String(Math.round(target * easeOut(progress)));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      runCounter(entry.target);
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach((counter) => observer.observe(counter));
-</script>
+<style>
+  .bus { --pad: clamp(28px, 4vw, 56px); position: relative; display: flex; flex-direction: column; gap: 40px; margin: 48px 0 0 8px; padding-left: var(--pad); }
+  .bus::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--rule-strong); }
+  .bus::after { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 70px; background: linear-gradient(transparent, var(--brand)); animation: bus-run 5s linear infinite; }
+  @keyframes bus-run { from { top: 0; opacity: 0; } 15%, 80% { opacity: 1; } to { top: calc(100% - 70px); opacity: 0; } }
+  .side { position: relative; display: grid; grid-template-columns: 270px minmax(0, 1fr); align-items: center; gap: 12px 56px; }
+  .side-blue { --tone: var(--brand); }
+  .side-orange { --tone: var(--orange); }
+  .side::before { content: ''; position: absolute; z-index: 1; left: calc(-1 * var(--pad) - 7px); top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 16px var(--tone); }
+  .num { font-family: var(--font-display); font-size: clamp(120px, 17vw, 240px); line-height: .8; color: var(--tone); }
+  .side-copy { display: flex; flex-direction: column; gap: 12px; }
+  h3 { margin: 0; font-size: 38px; line-height: 1.1; }
+  @media (max-width: 820px) { .side { grid-template-columns: minmax(0, 1fr); } .side::before { top: 50px; } }
+  @media (prefers-reduced-motion: reduce) { .bus::after { display: none; } }
+</style>

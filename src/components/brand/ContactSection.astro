@@ -1,53 +1,21 @@
 ---
+import NewsletterForm from './NewsletterForm.astro';
 ---
 
-<section id="contact" class="brand-section">
-  <div class="contact-grid reveal">
-    <div class="contact-left">
-      <div class="contact-heading">
-        LET'S<br />BUILD<br /><span>TOGETHER</span>
-      </div>
-      <div class="contact-body">
-        23 years of enterprise architecture. A frontier AI certification path.
-        Architect Zero is live under the venkata.info brand &mdash; an LMS for
-        technical certifications, with the CCA series shipping now and video
-        episodes rolling out this week.<br /><br />
-        If you are looking for someone who bridges the gap between proven enterprise systems
-        and emerging AI architecture, that is exactly where I live.
-      </div>
-      <a href="/contact/" class="btn-primary" style="width:fit-content">
-        Get In Touch &rarr;
-      </a>
-    </div>
-    <div class="contact-right">
-      <a href="https://linkedin.com/in/sundaragiri" target="_blank" rel="noopener noreferrer" class="contact-link linkedin">
-        <div class="contact-link-icon">IN</div>
-        <div class="contact-link-info">
-          <div class="contact-link-label">LinkedIn</div>
-          <div class="contact-link-value">Venkata Sundaragiri</div>
-        </div>
-      </a>
-      <a href="https://youtube.com/@architectZero-LMS" target="_blank" rel="noopener noreferrer" class="contact-link youtube">
-        <div class="contact-link-icon">YT</div>
-        <div class="contact-link-info">
-          <div class="contact-link-label">YouTube</div>
-          <div class="contact-link-value">Architect Zero channel</div>
-        </div>
-      </a>
-      <a href="/architect-zero/" class="contact-link">
-        <div class="contact-link-icon">AZ</div>
-        <div class="contact-link-info">
-          <div class="contact-link-label">Architect Zero</div>
-          <div class="contact-link-value" style="color:var(--brand)">Open the study app &rarr;</div>
-        </div>
-      </a>
-      <a href="mailto:sundaragiriv@gmail.com" class="contact-link email">
-        <div class="contact-link-icon">@</div>
-        <div class="contact-link-info">
-          <div class="contact-link-label">Email</div>
-          <div class="contact-link-value">sundaragiriv@gmail.com</div>
-        </div>
-      </a>
+<section id="contact" class="brand-wrap brand-section contact">
+  <div class="contact-copy">
+    <h2>Let’s build <em>together</em></h2>
+    <p class="copy">If you need someone who can connect proven enterprise systems with new AI architecture, get in touch.</p>
+    <div class="actions">
+      <a href="/contact/" class="btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/sundaragiri" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+      <a href="mailto:sundaragiriv@gmail.com" class="text-link">Email</a>
     </div>
   </div>
+  <NewsletterForm />
 </section>
+
+<style>
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; gap: 48px 80px; padding-bottom: clamp(64px, 9vw, 120px); }
+  .contact-copy { display: flex; flex-direction: column; gap: 22px; }
+</style>
