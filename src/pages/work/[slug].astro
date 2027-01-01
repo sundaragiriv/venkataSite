@@ -1,0 +1,99 @@
+---
+import BrandLayout from '../../layouts/BrandLayout.astro';
+import BrandNav from '../../components/brand/BrandNav.astro';
+import BrandFooter from '../../components/brand/BrandFooter.astro';
+import { PROJECTS } from '../../lib/work';
+
+export function getStaticPaths() {
+  return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
+}
+const { p, next } = Astro.props;
+---
+
+<BrandLayout title={`${p.client}: ${p.title} | Venkata Sundaragiri`} description={p.summary} ogType="article">
+  <BrandNav />
+  <article class="brand-wrap project">
+    <header>
+      <a href="/#work" class="text-link">&larr; All work</a>
+      <p class="client">{p.client}<small>{p.industry}</small></p>
+      <h1>{p.title}</h1>
+      <p class="copy">{p.summary}</p>
+    </header>
+
+    <dl class="facts">
+      {p.facts.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h2>The problem</h2>
+        {p.problem.map((t) => <p>{t}</p>)}
+
+        <div class="decision">
+          <span class="hand">The decision</span>
+          <h2>{p.decision.heading}</h2>
+          {p.decision.body.map((t) => <p>{t}</p>)}
+        </div>
+
+        <h2>What we built</h2>
+        <ul>{p.built.map((t) => <li>{t}</li>)}</ul>
+
+        <h2>What changed</h2>
+        {p.result.map((t) => <p>{t}</p>)}
+      </div>
+
+      <aside>
+        <h3>My role</h3>
+        <p>{p.role}</p>
+        <h3>Systems</h3>
+        <ul class="tags">{p.systems.map((s) => <li class="tag-blue">{s}</li>)}</ul>
+        <h3>Source</h3>
+        <p><a href={p.source} target="_blank" rel="noopener noreferrer">Company case study on thevarahi.com</a></p>
+      </aside>
+    </div>
+
+    <p class="hand lesson">{p.lesson}</p>
+
+    <nav class="next" aria-label="Next project">
+      <a href={`/work/${next.slug}/`}><span>Next project: {next.client}</span><strong>{next.title} &rarr;</strong></a>
+      <a href="/contact/" class="btn-primary">Talk to me about a project like this</a>
+    </nav>
+  </article>
+  <BrandFooter />
+</BrandLayout>
+
+<style>
+  .project { padding-block: clamp(28px, 4vw, 56px) clamp(64px, 8vw, 110px); }
+  header { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .client { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 18px 0 0; font-size: 22px; font-weight: 600; }
+  .client small { font-size: 17px; font-weight: 400; color: var(--subtle); }
+  h1 { margin: 0; max-width: 16ch; font-size: clamp(50px, 7.4vw, 104px); line-height: .96; }
+  header .copy { font-size: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin: 64px 0; padding: 32px 0; border-block: 2px solid var(--rule-strong); }
+  .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+  .facts dd { margin: 0; font-family: var(--font-display); font-size: clamp(40px, 4.6vw, 62px); line-height: 1; color: var(--orange); }
+  .facts dt { font-size: 17px; color: var(--subtle); }
+  .body { display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 300px); justify-content: space-between; gap: 56px 72px; }
+  .prose h2 { margin: 56px 0 16px; font-size: 40px; line-height: 1.06; }
+  .prose > h2:first-child { margin-top: 0; }
+  .prose p, .prose li { font-size: 19px; line-height: 1.65; color: var(--subtle); }
+  .prose p { margin: 0 0 16px; }
+  .prose ul { margin: 0; padding: 0 0 0 22px; list-style: disc; }
+  .prose li { margin-bottom: 10px; padding-left: 6px; }
+  .prose li::marker { color: var(--orange); }
+  .decision { margin: 56px 0; padding: clamp(26px, 3.4vw, 42px); background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 0 1px var(--rule); }
+  .decision h2 { margin: 10px 0 16px; }
+  .decision p { color: var(--text); }
+  .decision p:last-child { margin-bottom: 0; }
+  aside h3 { margin: 32px 0 10px; font-size: 27px; }
+  aside h3:first-child { margin-top: 0; }
+  aside p { margin: 0; color: var(--subtle); }
+  aside a { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+  .lesson { max-width: 26ch; margin: 72px 0; font-size: clamp(34px, 4vw, 52px); }
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding-top: 36px; border-top: 2px solid var(--rule-strong); }
+  .next > a:first-child { display: flex; flex-direction: column; gap: 4px; }
+  .next span { color: var(--subtle); }
+  .next strong { font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1.1; color: var(--brand); }
+  @media (max-width: 900px) { .body { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+</style>

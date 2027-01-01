@@ -1,0 +1,56 @@
+---
+import { PROJECTS } from '../../lib/work';
+const [lead, ...rest] = PROJECTS;
+---
+
+<section id="work" class="brand-wrap brand-section">
+  <span class="eyebrow">Selected work</span>
+  <h2>Systems that <em>had to work</em></h2>
+
+  <a class="lead" href={`/work/${lead.slug}/`}>
+    <div class="figure"><span class="stat">{lead.stat}</span><span class="stat-label">{lead.statLabel}</span></div>
+    <div class="text">
+      <span class="client">{lead.client}<small>{lead.industry}</small></span>
+      <h3>{lead.title}</h3>
+      <p class="copy">{lead.summary}</p>
+      <span class="more">Read how it was designed &rarr;</span>
+    </div>
+  </a>
+
+  <div class="rest">
+    {rest.map((p) => (
+      <a href={`/work/${p.slug}/`}>
+        <span class="client">{p.client}<small>{p.industry}</small></span>
+        <span class="stat">{p.stat}</span>
+        <span class="stat-label">{p.statLabel}</span>
+        <h3>{p.title}</h3>
+        <span class="more">Read the project &rarr;</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 64px; align-items: center; margin-top: 52px; padding: clamp(28px, 4vw, 52px); background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 0 1px var(--rule); }
+  .figure { display: flex; flex-direction: column; gap: 10px; }
+  .stat { font-family: var(--font-display); line-height: .9; color: var(--brand); }
+  .lead .stat { font-size: clamp(110px, 15vw, 210px); color: var(--orange); }
+  .stat-label { font-size: 17px; line-height: 1.4; color: var(--subtle); }
+  .text { display: flex; flex-direction: column; gap: 16px; }
+  .client { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 19px; font-weight: 600; color: var(--text); }
+  .client small { font-size: 16px; font-weight: 400; color: var(--subtle); }
+  h3 { margin: 0; font-size: 31px; line-height: 1.12; color: var(--text); }
+  .lead h3 { font-size: clamp(34px, 3.8vw, 50px); line-height: 1.04; }
+  .more { font-size: 17px; font-weight: 600; color: var(--brand); }
+  a:hover .more { text-decoration: underline; text-underline-offset: 5px; }
+  .rest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 48px; }
+  .rest a { display: flex; flex-direction: column; gap: 12px; padding: 26px 0 8px; border-top: 2px solid var(--rule-strong); transition: border-color .2s; }
+  .rest a:hover { border-color: var(--orange); }
+  .rest .stat { margin-top: 10px; font-size: 76px; }
+  .rest h3 { margin-top: 8px; }
+  .rest .more { margin-top: auto; padding-top: 8px; }
+  @media (max-width: 900px) {
+    .lead, .rest { grid-template-columns: minmax(0, 1fr); }
+    .rest { gap: 36px; }
+  }
+</style>
