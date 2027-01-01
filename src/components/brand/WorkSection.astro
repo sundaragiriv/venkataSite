@@ -1,0 +1,55 @@
+---
+import WorkDrawing from './WorkDrawing.astro';
+import { PROJECTS } from '../../lib/work';
+const [lead, ...rest] = PROJECTS;
+---
+
+<section id="work" class="brand-wrap brand-section">
+  <span class="eyebrow">Selected work</span>
+  <h2>Systems that <em>had to work</em></h2>
+
+  <p class="copy lede">Four problems I have worked on and the decision that mattered in each. Clients are not named.</p>
+
+  <a class="lead" href={`/work/${lead.slug}/`}>
+    <WorkDrawing kind={lead.drawing} alt={lead.drawingAlt} />
+    <div class="text">
+      <span class="sector">{lead.sector}</span>
+      <h3>{lead.title}</h3>
+      <p class="copy">{lead.summary}</p>
+      <span class="more">Read how it was designed &rarr;</span>
+    </div>
+  </a>
+
+  <div class="rest">
+    {rest.map((p) => (
+      <a href={`/work/${p.slug}/`}>
+        <WorkDrawing kind={p.drawing} alt={p.drawingAlt} />
+        <span class="sector">{p.sector}</span>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        <span class="more">Read the project &rarr;</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .lede { margin-top: 22px; }
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; margin-top: 52px; padding: clamp(28px, 4vw, 52px); background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 0 1px var(--rule); }
+  .text { display: flex; flex-direction: column; gap: 16px; }
+  .sector { font-size: 17px; color: var(--subtle); }
+  h3 { margin: 0; font-size: 31px; line-height: 1.12; color: var(--text); }
+  .lead h3 { font-size: clamp(34px, 3.8vw, 50px); line-height: 1.04; }
+  .more { font-size: 17px; font-weight: 600; color: var(--brand); }
+  a:hover .more { text-decoration: underline; text-underline-offset: 5px; }
+  .rest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 48px; }
+  .rest a { display: flex; flex-direction: column; gap: 12px; padding: 26px 0 8px; border-top: 2px solid var(--rule-strong); transition: border-color .2s; }
+  .rest a:hover { border-color: var(--orange); }
+  .rest .sector { margin-top: 14px; }
+  .rest p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--subtle); }
+  .rest .more { margin-top: auto; padding-top: 8px; }
+  @media (max-width: 900px) {
+    .lead, .rest { grid-template-columns: minmax(0, 1fr); }
+    .rest { gap: 36px; }
+  }
+</style>
