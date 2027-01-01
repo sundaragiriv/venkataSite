@@ -61,7 +61,7 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 
         <a href={c.url} target="_blank" rel="noopener noreferrer"
           class="academy-card-cta"
-          style={`background:${c.color};color:#04040a`}>
+          style={`background:${c.color};color:#060F1F`}>
           Launch on {c.url.includes('skilljar') ? 'Skilljar' : 'anthropic.com'} ↗
         </a>
         <div class="academy-card-host">
@@ -127,17 +127,17 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-head { margin-bottom: 36px; }
 .academy-eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--electric);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--pencil);
   text-transform: uppercase;
   margin-bottom: 12px;
 }
 .academy-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: clamp(36px, 4.5vw, 56px);
-  letter-spacing: 2px;
-  color: white;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 68px);
+  letter-spacing: 0;
+  color: var(--white);
   line-height: 1.05;
   margin-bottom: 14px;
 }
@@ -151,16 +151,16 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-browse-all {
   display: inline-block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--electric);
   text-decoration: none;
   padding: 8px 14px;
-  border: 1px solid rgba(0, 229, 255, 0.3);
+  border: 1px solid rgba(127, 196, 255, 0.3);
   border-radius: 6px;
   letter-spacing: 1px;
   transition: all 0.15s;
 }
-.academy-browse-all:hover { background: rgba(0, 229, 255, 0.08); border-color: var(--electric); }
+.academy-browse-all:hover { background: rgba(127, 196, 255, 0.08); border-color: var(--electric); }
 
 .academy-grid {
   display: grid;
@@ -172,7 +172,7 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -195,7 +195,7 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
   font-size: 26px;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,8 +209,8 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 }
 .academy-card-level {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 1.5px;
   padding: 3px 8px;
   border: 1px solid;
@@ -219,15 +219,16 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 }
 .academy-card-stats {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   text-align: right;
 }
 
 .academy-card-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: white;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--white);
   line-height: 1.25;
   margin-bottom: 6px;
 }
@@ -247,8 +248,8 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-card-section { margin-bottom: 14px; }
 .academy-card-section-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 2px;
   color: var(--muted);
   text-transform: uppercase;
@@ -286,7 +287,7 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
   margin-top: auto;
   padding: 12px 16px;
   border-radius: 8px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   text-decoration: none;
   text-align: center;
@@ -296,7 +297,7 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-card-cta:hover { filter: brightness(1.08); }
 .academy-card-host {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   text-align: center;
   margin-top: 8px;
@@ -307,15 +308,16 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-context {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 28px 32px;
   margin-bottom: 32px;
 }
 .academy-context-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: 22px;
-  letter-spacing: 1.5px;
-  color: white;
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--white);
   margin-bottom: 20px;
 }
 .academy-context-row {
@@ -338,13 +340,13 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
+  font-weight: 700;
   font-size: 14px;
 }
 .academy-context-step-title {
   font-size: 14px;
   font-weight: 700;
-  color: white;
+  color: var(--white);
   margin-bottom: 4px;
 }
 .academy-context-step-body {
@@ -357,7 +359,7 @@ import { ANTHROPIC_COURSES, ANTHROPIC_ACADEMY_URL } from '../../../lib/anthropic
 .academy-context-link:hover { text-decoration: underline; }
 
 .academy-foot {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   text-align: center;
   line-height: 1.7;

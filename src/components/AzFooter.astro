@@ -7,7 +7,7 @@ import SocialIcons from './SocialIcons.astro';
     <div class="az-footer-brand">
       <a href="/" class="az-footer-umbrella">venkata.info</a>
       <span class="az-footer-sep">||</span>
-      <a href="/architect-zero/" class="az-footer-brand-name">ARCHITECT <span>ZERO</span></a>
+      <a href="/architect-zero/" class="az-footer-brand-name">Architect <span>Zero</span></a>
     </div>
     <nav class="az-footer-links" aria-label="Footer">
       <a href="/contact/">Contact</a>
@@ -39,9 +39,8 @@ import SocialIcons from './SocialIcons.astro';
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 14px;
-    letter-spacing: 2.5px;
+    font-family: var(--font-display);
+    font-size: 22px;
   }
   .az-footer-umbrella {
     color: var(--subtle);
@@ -52,7 +51,7 @@ import SocialIcons from './SocialIcons.astro';
   .az-footer-sep {
     color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
   }
   .az-footer-brand-name {
@@ -60,14 +59,14 @@ import SocialIcons from './SocialIcons.astro';
     text-decoration: none;
     transition: color 150ms ease;
   }
-  .az-footer-brand-name span { color: var(--electric); }
+  .az-footer-brand-name span { color: var(--pencil); }
   .az-footer-brand-name:hover { color: var(--electric); }
 
   .az-footer-links {
     display: flex;
     gap: 18px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
@@ -80,7 +79,7 @@ import SocialIcons from './SocialIcons.astro';
 
   .az-footer-copy {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.2px;
     color: var(--muted);
   }

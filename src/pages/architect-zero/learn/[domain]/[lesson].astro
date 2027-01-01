@@ -58,7 +58,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
       {lesson.data.taskRef && (
         <>
           <span class="lesson-topnav-sep">›</span>
-          <span class="lesson-topnav-ref" style={`color:${domain.color}99`}>{lesson.data.taskRef}</span>
+          <span class="lesson-topnav-ref" style={`color:${domain.color}`}>{lesson.data.taskRef}</span>
         </>
       )}
     </nav>
@@ -93,8 +93,8 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
           data-tab-key={key}
           onclick={`switchTab('${key}')`}
           style={i === 0
-            ? `background:${domain.color};border-color:${domain.color};color:#04040a`
-            : `background:transparent;border-color:${domain.color}44;color:#9898c8`
+            ? `background:${domain.color};border-color:${domain.color};color:#060F1F`
+            : `background:transparent;border-color:${domain.color}44;color:#A9BFDD`
           }
         >
           {label}
@@ -230,19 +230,19 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
 }
 .lesson-topnav-link {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--subtle);
   text-decoration: none;
 }
 .lesson-topnav-link:hover { color: var(--text); }
-.lesson-topnav-sep { color: var(--border); font-size: 14px; }
-.lesson-topnav-ref { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.lesson-topnav-sep { color: var(--muted); font-size: 14px; }
+.lesson-topnav-ref { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 
 .lesson-heading {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: clamp(32px, 4vw, 52px);
-  color: white;
-  letter-spacing: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 60px);
+  color: var(--white);
+  letter-spacing: 0;
   line-height: 1.05;
   margin-bottom: 16px;
 }
@@ -256,7 +256,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
 }
 .lesson-chip {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 4px;
@@ -264,7 +264,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
 }
 .lesson-chip-muted {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--subtle);
 }
 
@@ -288,15 +288,15 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
 .lesson-panel.hidden { display: none; }
 
 .analogy-box {
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 28px;
   margin-bottom: 18px;
 }
 .analogy-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 12px;
 }
@@ -311,59 +311,59 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
   background: var(--signal-dim);
   border: 1px solid var(--signal-mid);
   border-left: 3px solid var(--signal);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 18px 22px;
   margin-bottom: 18px;
 }
 .exam-trap-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 2px;
   color: var(--signal);
   margin-bottom: 8px;
   text-transform: uppercase;
 }
-.exam-trap-text { font-size: 15px; color: #fca5a5; line-height: 1.7; }
+.exam-trap-text { font-size: 15px; color: #FFC9D0; line-height: 1.7; }
 
 .key-points-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 22px 24px;
   margin-bottom: 24px;
 }
 .key-points-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
   color: var(--muted);
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 .key-points-list { display: flex; flex-direction: column; gap: 12px; }
 .key-point { display: flex; gap: 14px; }
-.key-point-num { font-size: 16px; font-weight: 900; flex-shrink: 0; }
+.key-point-num { font-size: 16px; font-weight: 700; flex-shrink: 0; }
 .key-point-text { font-size: 15px; color: var(--subtle); line-height: 1.75; }
 
 .anti-patterns-box {
   background: var(--signal-dim);
   border: 1px solid var(--signal-mid);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 18px 22px;
   margin-bottom: 18px;
 }
 .anti-patterns-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 2px;
   color: var(--signal);
   text-transform: uppercase;
   margin-bottom: 12px;
 }
-.anti-pattern-item { display: flex; gap: 12px; margin-bottom: 8px; font-size: 14px; color: #fca5a5; line-height: 1.6; }
+.anti-pattern-item { display: flex; gap: 12px; margin-bottom: 8px; font-size: 14px; color: #FFC9D0; line-height: 1.6; }
 .anti-pattern-x { flex-shrink: 0; }
 
 .lesson-meta-detail {
@@ -372,13 +372,13 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
   gap: 6px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 16px 18px;
   margin-bottom: 18px;
 }
 .lesson-meta-detail-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -390,7 +390,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
   display: block;
   width: 100%;
   padding: 14px 24px;
-  border-radius: 10px;
+  border-radius: 6px;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -398,8 +398,9 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
   text-align: center;
   transition: all 0.15s;
   margin-bottom: 12px;
-  color: #04040a;
+  color: #060F1F;
 }
+.lesson-advance-btn.hidden { display: none; }
 .lesson-advance-btn:hover { filter: brightness(1.1); }
 .lesson-done-msg { text-align: center; padding: 14px; font-weight: 700; margin-bottom: 12px; font-size: 15px; }
 
@@ -413,7 +414,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
 .lesson-prevnext-btn {
   display: block;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -428,7 +429,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
 .lesson-back-domain {
   display: block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   text-decoration: none;
   text-align: center;
@@ -448,7 +449,7 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
   margin-bottom: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -474,17 +475,17 @@ const nextLesson = currentIdx < domainLessons.length - 1 ? domainLessons[current
     });
     const tabsEl = document.querySelector('.lesson-step-tabs') as HTMLElement | null;
     if (tabsEl) {
-      const accent = tabsEl.dataset.accent || '#06b6d4';
+      const accent = tabsEl.dataset.accent || '#7FC4FF';
       tabsEl.querySelectorAll<HTMLButtonElement>('.lesson-step-btn').forEach(btn => {
         const isActive = btn.dataset.tabKey === tab;
         if (isActive) {
           btn.style.background = accent;
           btn.style.borderColor = accent;
-          btn.style.color = '#04040a';
+          btn.style.color = '#060F1F';
         } else {
           btn.style.background = 'transparent';
           btn.style.borderColor = accent + '44';
-          btn.style.color = '#9898c8';
+          btn.style.color = '#A9BFDD';
         }
       });
     }

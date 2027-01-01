@@ -21,7 +21,7 @@
   .az-import-prompt {
     position: fixed;
     inset: 0;
-    background: rgba(4, 4, 10, 0.78);
+    background: rgba(6, 15, 31, 0.78);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     display: flex;
@@ -41,7 +41,7 @@
   .az-import-card {
     background: var(--bg-2);
     border: 1px solid var(--bg-4);
-    border-radius: 16px;
+    border-radius: 4px;
     padding: 32px;
     max-width: 460px;
     width: 100%;
@@ -50,17 +50,18 @@
 
   .az-import-eyebrow {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 12px;
+    letter-spacing: 2px;
     color: var(--electric);
     text-transform: uppercase;
     margin-bottom: 8px;
   }
 
   .az-import-card h2 {
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 26px;
-    letter-spacing: 1.5px;
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: 0;
     color: var(--white);
     margin: 0 0 12px;
   }
@@ -78,24 +79,24 @@
     padding: 14px 16px;
     background: var(--bg-3);
     border: 1px solid var(--bg-4);
-    border-radius: 10px;
+    border-radius: 6px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text);
   }
-  .az-import-list li {
+  .az-import-list :global(li) {
     display: flex;
     justify-content: space-between;
     padding: 2px 0;
   }
-  .az-import-list li span:last-child {
+  .az-import-list :global(li span:last-child) {
     color: var(--electric);
     font-weight: 700;
   }
   .az-import-list:empty { display: none; }
 
   .az-import-fine {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
   }
 
@@ -118,8 +119,8 @@
   }
 
   .az-import-btn-primary {
-    background: var(--electric);
-    border: 1px solid var(--electric);
+    background: var(--orange);
+    border: 1px solid var(--orange);
     color: var(--bg-0);
   }
   .az-import-btn-primary:hover:not(:disabled) { filter: brightness(1.08); }

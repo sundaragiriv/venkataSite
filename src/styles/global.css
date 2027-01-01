@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,61 +9,58 @@
 
 /* ── CSS VARIABLES ──────────────────────────────── */
 :root {
-  /* Base layers — single source of truth */
-  --bg-0:    #04040a;
-  --bg-1:    #07070f;
-  --bg-2:    #0d0d1c;
-  --bg-3:    #111125;
-  --bg-4:    #1a1a30;
+  /* Architect Zero "Night" look, the same values architectzero.ai uses.
+     Single source of truth for the study app and the public pages. */
+  --bg-0:    #060F1F;
+  --bg-1:    #081529;
+  --bg-2:    #0D1F3B;
+  --bg-3:    #0A1830;
+  --bg-4:    rgba(111, 211, 255, .2);
 
-  /* Legacy aliases — AZ-style code references these names */
   --black:   var(--bg-0);
   --deep:    var(--bg-1);
   --surface: var(--bg-2);
-  --card:    var(--bg-3);
+  --card:    #12284A;                      /* raised or hovered surface */
   --border:  var(--bg-4);
+  --field:   #6F8FB8;                      /* form field outline */
 
-  /* BRAND — venkata.info blue family (umbrella brand) */
-  --brand-primary:     #3b82f6;            /* blue-500 */
-  --brand-accent:      #2563eb;            /* blue-600 */
-  --brand-primary-dim: rgba(59, 130, 246, 0.12);
-  --brand-primary-mid: rgba(59, 130, 246, 0.32);
-  --brand-accent-dim:  rgba(37, 99, 235, 0.12);
-  --brand-accent-mid:  rgba(37, 99, 235, 0.32);
-  --brand-gradient:    linear-gradient(135deg, #3b82f6, #2563eb);
+  /* Drafting blue */
+  --brand:             #7FC4FF;
+  --brand-primary:     var(--brand);
+  --brand-accent:      var(--brand);
+  --brand-primary-dim: rgba(127, 196, 255, 0.12);
+  --brand-primary-mid: rgba(127, 196, 255, 0.36);
+  --electric:          var(--brand);
+  --electric-dim:      var(--brand-primary-dim);
+  --electric-mid:      var(--brand-primary-mid);
 
-  /* Legacy --brand alias — every existing var(--brand) now resolves to indigo */
-  --brand:         var(--brand-primary);
-  --brand-dim:     var(--brand-primary-dim);
-  --brand-mid:     var(--brand-primary-mid);
-  --electric-brand: var(--brand-accent);
+  /* Pencil orange: main buttons, labels and handwriting */
+  --orange:       #FF9A45;
+  --orange-hover: #FFB978;
+  --pencil:       #FFA14A;
 
-  /* ARCHITECT ZERO — softened cyan (was #00e5ff) */
-  --electric:     #06b6d4;                 /* cyan-500 */
-  --electric-dim: rgba(6, 182, 212, 0.12);
-  --electric-mid: rgba(6, 182, 212, 0.32);
-
-  /* Support — refreshed to harmonize */
-  --signal:     #f43f5e;                   /* rose-500 (was #ff3d71) */
-  --signal-dim: rgba(244, 63, 94, 0.12);
-  --signal-mid: rgba(244, 63, 94, 0.32);
-  --gold:       #eab308;                   /* yellow-500 (was #ffd60a) */
-  --gold-dim:   rgba(234, 179, 8, 0.12);
-  --mint:       #10b981;                   /* emerald-500 (was #00f593) */
+  --signal:     #FF8FA0;
+  --signal-dim: rgba(255, 143, 160, 0.12);
+  --signal-mid: rgba(255, 143, 160, 0.36);
+  --gold:       #FFD27A;
+  --gold-dim:   rgba(255, 210, 122, 0.12);
+  --mint:       #5EE6B0;
   --green:      var(--mint);
-
-  /* Domain palette (utility refs; canonical source is DOMAINS[] in src/lib/domains.ts) */
-  --indigo: #6366f1;
-  --purple: #8b5cf6;
-  --amber:  #f59e0b;
-  --red:    #ef4444;
-  --cyan:   #06b6d4;
+  --indigo:     var(--brand);
 
   /* Text */
-  --text:   #eef0fa;
-  --white:  #ffffff;
-  --subtle: #9898c8;
-  --muted:  #5a5a88;
+  --text:   #EAF2FF;
+  --white:  #EAF2FF;
+  --subtle: #A9BFDD;
+  --muted:  #8FA7C9;
+
+  /* Type */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-hand:    'Caveat', 'Segoe Print', cursive;
+  --font-mono:    'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-body:    'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: dark;
 
   /* Easing */
   --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
@@ -90,7 +85,8 @@
 html {
   background: var(--black);
   color: var(--text);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-synthesis-weight: none;
   scroll-behavior: smooth;
     font-size: 16px;
   -webkit-tap-highlight-color: transparent;
@@ -106,19 +102,24 @@ body {
 
 a { text-decoration: none; color: inherit; }
 
-/* ── GRID BACKGROUND ─────────────────────────────── */
+/* ── DRAFTING GRID + NIGHT GLOW (public pages draw their own) ── */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
-  opacity: 0.18;
+    radial-gradient(900px 700px at 10% 0, rgba(42, 110, 230, .36), transparent 70%),
+    radial-gradient(800px 700px at 100% 100%, rgba(255, 138, 43, .16), transparent 70%),
+    linear-gradient(rgba(111, 211, 255, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 211, 255, .09) 1px, transparent 1px),
+    linear-gradient(rgba(111, 211, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 211, 255, .035) 1px, transparent 1px);
+  background-size: auto, auto, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   pointer-events: none;
   z-index: 0;
 }
+
+:is(a, button, input, textarea, summary):focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; }
 
 /* ══════════════════════════════════════════════════
    APP SHELL — Sidebar + Main
@@ -152,7 +153,7 @@ body::before {
   gap: 6px;
   padding: 12px 20px 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   color: var(--muted);
   text-decoration: none;
@@ -173,17 +174,17 @@ body::before {
 .sidebar-logo-mark { flex-shrink: 0; }
 .sidebar-logo-text { display: flex; flex-direction: column; gap: 0; }
 .sidebar-logo-name {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: 17px;
-  letter-spacing: 3px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0;
   color: var(--white);
   line-height: 1;
 }
 .sidebar-logo-zero {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: 17px;
-  letter-spacing: 3px;
-  color: var(--electric);
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0;
+  color: var(--pencil);
   line-height: 1;
 }
 
@@ -193,7 +194,7 @@ body::before {
   gap: 6px;
   padding: 10px 20px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -203,8 +204,8 @@ body::before {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--electric);
-  box-shadow: 0 0 8px var(--electric);
+  background: var(--pencil);
+  box-shadow: 0 0 8px var(--pencil);
   flex-shrink: 0;
 }
 
@@ -225,7 +226,7 @@ body::before {
 }
 .sidebar-xp-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 .sidebar-xp-track {
@@ -238,13 +239,13 @@ body::before {
 .sidebar-xp-fill {
   height: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--brand-primary), var(--electric));
+  background: linear-gradient(90deg, var(--brand), var(--pencil));
   transition: width 0.5s ease;
   width: 0%;
 }
 .sidebar-xp-next {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 
@@ -279,14 +280,12 @@ body::before {
   color: var(--text);
 }
 .sidebar-link.is-active {
-  background: var(--electric);
-  background: linear-gradient(135deg, var(--brand-primary-dim), var(--electric-dim));
-  border: 1px solid var(--electric);
-  border-color: var(--brand-primary-mid);
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--pencil);
   color: var(--white);
 }
 .sidebar-link.is-active .sidebar-link-icon {
-  color: var(--electric);
+  color: var(--pencil);
 }
 .sidebar-link-icon {
   font-size: 16px;
@@ -308,13 +307,13 @@ body::before {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
 }
 .sidebar-exam-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -336,7 +335,7 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(7, 7, 15, 0.95);
+  background: rgba(6, 15, 31, 0.95);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -350,7 +349,7 @@ body::before {
 }
 .topbar-umbrella {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
   color: var(--muted);
   text-decoration: none;
@@ -358,9 +357,9 @@ body::before {
 }
 .topbar-umbrella:hover { color: var(--text); }
 .topbar-logo {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: 18px;
-  letter-spacing: 3px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0;
   color: var(--white);
   text-decoration: none;
 }
@@ -371,13 +370,13 @@ body::before {
 }
 .topbar-level {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--subtle);
 }
 .topbar-xp {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 #mobile-menu-btn {
@@ -398,7 +397,7 @@ body::before {
 .topbar-xp-fill {
   height: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--brand-primary), var(--electric));
+  background: linear-gradient(90deg, var(--brand), var(--pencil));
   transition: width 0.5s;
   width: 0%;
 }
@@ -422,7 +421,7 @@ body::before {
   flex-direction: column;
   position: fixed;
   inset: 0;
-  background: rgba(4, 4, 10, 0.98);
+  background: rgba(6, 15, 31, 0.98);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   z-index: 100;
@@ -441,7 +440,7 @@ body::before {
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   color: var(--subtle);
@@ -471,20 +470,15 @@ body::before {
     padding-bottom: var(--bottom-nav-h);
   }
 
-  /* Show topbar */
+  /* Show topbar: logo left, level and menu right, XP bar underneath */
   #topbar {
-    display: block;
-  }
-  .topbar-right {
-    display: flex;
-    justify-content: flex-end;
-  }
-  #topbar > :first-child {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    margin-bottom: 0;
+    column-gap: 12px;
   }
+  .topbar-xp-track { grid-column: 1 / -1; }
+  #mobile-menu-btn { min-width: 44px; min-height: 44px; }
 
   /* Show bottom nav */
   #bottom-nav {
@@ -515,26 +509,23 @@ body::before {
   align-items: center;
   gap: 2px;
   padding: 4px 8px;
-  opacity: 0.38;
+  opacity: 0.75;
   transition: opacity 0.15s;
   text-decoration: none;
 }
 .bottom-link.is-active { opacity: 1; }
 .bottom-icon { font-size: 20px; line-height: 1; }
 .bottom-label {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--subtle);
 }
-.bottom-link.is-active .bottom-label { color: var(--indigo); }
+.bottom-link.is-active .bottom-label { color: var(--pencil); }
 
 /* ════════════════════════════════════════════════════
    TYPOGRAPHY UTILITIES
    ════════════════════════════════════════════════════ */
-.font-display { font-family: 'Bebas Neue', Impact, sans-serif; }
+.font-display { font-family: var(--font-display); }
 .font-mono    { font-family: 'JetBrains Mono', monospace; }
 .text-electric { color: var(--electric); }
 .text-signal   { color: var(--signal); }
@@ -551,14 +542,14 @@ body::before {
 .az-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 20px 24px;
   transition: all 0.15s;
 }
 .az-card-hover:hover {
   border-color: var(--electric-mid);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.08);
+  box-shadow: 0 8px 32px rgba(127, 196, 255, 0.08);
 }
 
 /* ── BUTTONS ─────────────────────────────────────── */
@@ -575,13 +566,13 @@ body::before {
   text-decoration: none;
 }
 .az-btn-primary {
-  background: var(--electric);
-  border-color: var(--electric);
+  background: var(--orange);
+  border-color: var(--orange);
   color: var(--black);
 }
 .az-btn-primary:hover {
-  background: white;
-  border-color: white;
+  background: var(--orange-hover);
+  border-color: var(--orange-hover);
 }
 .az-btn-ghost {
   background: transparent;
@@ -595,7 +586,7 @@ body::before {
 .az-btn-signal {
   background: var(--signal);
   border-color: var(--signal);
-  color: white;
+  color: var(--white);
 }
 .az-btn-block {
   display: block;
@@ -608,8 +599,8 @@ body::before {
   padding: 2px 10px;
   border-radius: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   border: 1px solid;
@@ -625,7 +616,7 @@ body::before {
 .xp-bar-fill {
   height: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--brand-primary), var(--electric));
+  background: linear-gradient(90deg, var(--brand), var(--pencil));
   transition: width 0.5s ease;
 }
 
@@ -648,7 +639,7 @@ body::before {
   background: var(--surface);
   border: 1px solid var(--border);
   border-left-width: 3px;
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 16px 20px;
   margin-bottom: 10px;
   cursor: pointer;
@@ -667,7 +658,7 @@ body::before {
 .quiz-opt {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 16px 20px;
   margin-bottom: 10px;
   cursor: pointer;
@@ -685,8 +676,8 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--subtle);
   flex-shrink: 0;
 }
@@ -728,7 +719,7 @@ body::before {
 /* ── TUTOR CHAT ──────────────────────────────────── */
 .tutor-bubble-user {
   background: var(--indigo);
-  color: white;
+  color: var(--white);
   border-radius: 16px 16px 4px 16px;
   padding: 12px 18px;
   max-width: 75%;
@@ -751,11 +742,11 @@ body::before {
 /* ── SECTION HEADERS ─────────────────────────────── */
 .section-eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--electric);
+  color: var(--pencil);
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -768,10 +759,10 @@ body::before {
   background: var(--electric);
 }
 .section-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(32px, 4vw, 52px);
-  color: white;
-  letter-spacing: 2px;
+  color: var(--white);
+  letter-spacing: 0;
   line-height: 0.95;
   margin-bottom: 16px;
 }
@@ -784,10 +775,10 @@ body::before {
   border-bottom: 1px solid var(--border);
 }
 .page-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 44px);
-  color: white;
-  letter-spacing: 2px;
+  color: var(--white);
+  letter-spacing: 0;
   margin-bottom: 6px;
 }
 .page-subtitle {
@@ -818,12 +809,12 @@ body::before {
   font-size: 17px;
 }
 .prose-lesson h2 {
-  font-size: 27px;
-  font-weight: 800;
-  color: white;
-  margin: 40px 0 14px;
-  letter-spacing: -0.3px;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--white);
+  margin: 44px 0 14px;
+  line-height: 1.15;
 }
 .prose-lesson h3 {
   font-size: 19px;
@@ -846,8 +837,9 @@ body::before {
 .prose-lesson pre {
   background: var(--black);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 22px;
+  background: var(--bg-3) !important; /* Shiki writes its own background inline */
   overflow-x: auto;
   margin: 22px 0;
   font-family: 'JetBrains Mono', monospace;
@@ -860,7 +852,9 @@ body::before {
   color: var(--text);
   font-size: 14px;
 }
-.prose-lesson strong { color: white; font-weight: 700; }
+/* Shiki's comment grey is too dim on navy */
+.prose-lesson pre span[style*="#6A737D"] { color: var(--muted) !important; }
+.prose-lesson strong { color: var(--white); font-weight: 700; }
 .prose-lesson table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14px; }
 .prose-lesson th { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text); font-weight: 700; }
 .prose-lesson td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--subtle); }
@@ -868,7 +862,7 @@ body::before {
   border-left: 3px solid var(--electric);
   padding: 14px 22px;
   margin: 22px 0;
-  background: rgba(6, 182, 212, 0.06);
+  background: rgba(127, 196, 255, 0.06);
   border-radius: 0 8px 8px 0;
   color: var(--text);
   font-size: 16px;
@@ -955,8 +949,8 @@ body::before {
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(6, 182, 212, 0.35); }
-  50%       { box-shadow: 0 0 20px rgba(6, 182, 212, 0.65); }
+  0%, 100% { box-shadow: 0 0 8px rgba(127, 196, 255, 0.35); }
+  50%       { box-shadow: 0 0 20px rgba(127, 196, 255, 0.65); }
 }
 .animate-fade-up { animation: fadeUp 0.5s ease forwards; }
 .glow-electric   { animation: glowPulse 2s ease-in-out infinite; }

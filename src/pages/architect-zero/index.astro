@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PinnedPhoto from '../../components/brand/PinnedPhoto.astro';
 import AmbientField from '../../components/brand/AmbientField.astro';
 import { DOMAINS } from '../../lib/domains';
 
@@ -39,16 +40,13 @@ const courseLd = {
   <div class="dash-platform-band">
     <span class="dash-band-segment dash-band-channel">
       <span class="dash-band-dot"></span>
-      ARCHITECT ZERO
+      Architect Zero
     </span>
     <span class="dash-band-sep">//</span>
     <span class="dash-band-segment">CCA SERIES · 01</span>
     <span class="dash-band-sep">//</span>
     <span class="dash-band-segment dash-band-status">TX // ONLINE</span>
   </div>
-
-  <!-- Page-wide guardian mascot (dashboard only — fixed right side) -->
-  <img src="/AzeroC.jpg" alt="" aria-hidden="true" class="dash-guardian" />
 
   <!-- Hero banner -->
   <div class="dash-hero">
@@ -68,6 +66,9 @@ const courseLd = {
             <div class="dash-score-label">Exam Ready</div>
           </div>
         </div>
+      </div>
+      <div class="dash-mascot" aria-hidden="true">
+        <PinnedPhoto src="/architect-zero-mascot.webp" alt="" width={1000} height={1000} tilt={2.5} eager />
       </div>
     </div>
   </div>
@@ -170,7 +171,7 @@ const courseLd = {
   border: 1px solid var(--bg-4);
   border-radius: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--subtle);
@@ -213,92 +214,68 @@ const courseLd = {
 }
 
 /* HERO */
-.dash-hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 32px; background: linear-gradient(135deg, #0d0d1c 0%, #111125 100%); border: 1px solid #1a1a30; border-radius: 20px; padding: 40px 48px; position: relative; overflow: hidden; }
+.dash-hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 44px 48px; position: relative; }
 .dash-hero > :global(.brand-ambient) { position: absolute; z-index: 0; }
+.dash-hero-right { display: flex; align-items: center; gap: 40px; flex-shrink: 0; }
+.dash-mascot { width: 230px; }
+@media (max-width: 1240px) { .dash-mascot { display: none; } }
 .dash-hero-left, .dash-hero-right { position: relative; z-index: 2; }
-/* Page-wide guardian mascot — fixed to right side of viewport.
-   Sits in the empty canvas to the right of the 1100px content max-width.
-   mask-image feathers all edges so the robot dissolves into the canvas
-   instead of cutting against a hard rectangular boundary.
-   Hidden on mobile so it doesn't dominate the small viewport. */
-.dash-guardian {
-  position: fixed;
-  right: 2vw;
-  bottom: 0;
-  height: 100vh;
-  width: auto;
-  max-width: 60vw;
-  opacity: 0.12;
-  filter: saturate(0.75) brightness(1.05) contrast(1.05);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 75% 50%, black 50%, transparent 92%);
-          mask-image: radial-gradient(ellipse 70% 80% at 75% 50%, black 50%, transparent 92%);
-}
 .dash { position: relative; z-index: 1; }
-@media (max-width: 1100px) {
-  .dash-guardian { right: -12vw; opacity: 0.09; }
-}
-@media (max-width: 720px) {
-  .dash-guardian { display: none; }
-}
-.dash-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 4px; color: var(--electric); text-transform: uppercase; margin-bottom: 12px; }
-.dash-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(36px, 4vw, 56px); letter-spacing: 2px; color: white; line-height: 1.05; margin-bottom: 12px; }
-.dash-title-electric { color: var(--electric); }
+.dash-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--pencil); text-transform: uppercase; margin-bottom: 12px; }
+.dash-title { font-family: var(--font-display); font-size: clamp(44px, 5vw, 68px); letter-spacing: 0; color: var(--white); line-height: 1.05; margin-bottom: 12px; }
+.dash-title-electric { color: var(--pencil); font-style: italic; }
 .dash-subtitle { font-size: 15px; color: var(--subtle); line-height: 1.7; margin-bottom: 24px; max-width: 400px; }
-.dash-cta { display: inline-block; padding: 12px 32px; background: var(--electric); color: var(--bg-0); border-radius: 8px; font-weight: 800; font-size: 15px; text-decoration: none; transition: all 0.15s; }
+.dash-cta { display: inline-block; padding: 13px 28px; background: var(--orange); color: var(--bg-0); border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.15s; }
 .dash-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
 .dash-score-ring { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--electric) 0%, var(--bg-4) 0%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.dash-score-inner { width: 112px; height: 112px; border-radius: 50%; background: #0d0d1c; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.dash-score-pct { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 36px; color: var(--electric); letter-spacing: 1px; line-height: 1; }
-.dash-score-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--subtle); letter-spacing: 2px; text-transform: uppercase; }
+.dash-score-inner { width: 112px; height: 112px; border-radius: 50%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.dash-score-pct { font-family: var(--font-display); font-size: 36px; color: var(--electric); letter-spacing: 0; line-height: 1; }
+.dash-score-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--subtle); letter-spacing: 2px; text-transform: uppercase; }
 
 /* STATS */
 .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
-.dash-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-align: center; }
-.dash-stat-num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 40px; color: var(--electric); letter-spacing: 1px; line-height: 1; margin-bottom: 4px; }
-.dash-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--subtle); letter-spacing: 2px; text-transform: uppercase; }
+.dash-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px; text-align: center; }
+.dash-stat-num { font-family: var(--font-display); font-size: 40px; color: var(--electric); letter-spacing: 0; line-height: 1; margin-bottom: 4px; }
+.dash-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--subtle); letter-spacing: 2px; text-transform: uppercase; }
 
 /* D0 BANNER */
-.dash-d0-banner { display: flex; align-items: center; gap: 16px; background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.3); border-radius: 14px; padding: 20px 24px; margin-bottom: 32px; }
+.dash-d0-banner { display: flex; align-items: center; gap: 16px; background: rgba(127, 196, 255,0.08); border: 1px solid rgba(127, 196, 255,0.3); border-radius: 4px; padding: 20px 24px; margin-bottom: 32px; }
 .dash-d0-icon { font-size: 32px; flex-shrink: 0; }
 .dash-d0-text { flex: 1; }
-.dash-d0-title { font-size: 15px; font-weight: 700; color: white; margin-bottom: 4px; }
+.dash-d0-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
 .dash-d0-sub { font-size: 13px; color: var(--subtle); }
-.dash-d0-btn { padding: 10px 24px; background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.4); border-radius: 8px; color: #06b6d4; font-weight: 700; font-size: 13px; text-decoration: none; flex-shrink: 0; transition: all 0.15s; }
-.dash-d0-btn:hover { background: rgba(6,182,212,0.25); }
+.dash-d0-btn { padding: 10px 24px; background: rgba(127, 196, 255,0.15); border: 1px solid rgba(127, 196, 255,0.4); border-radius: 8px; color: #7FC4FF; font-weight: 700; font-size: 13px; text-decoration: none; flex-shrink: 0; transition: all 0.15s; }
+.dash-d0-btn:hover { background: rgba(127, 196, 255,0.25); }
 
 /* SECTION HEADER */
 .dash-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.dash-section-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 24px; letter-spacing: 2px; color: white; }
-.dash-section-link { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--electric); text-decoration: none; }
+.dash-section-title { font-family: var(--font-display); font-size: 34px; line-height: 1.1; letter-spacing: 0; color: var(--white); }
+.dash-section-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--electric); text-decoration: none; }
 
 /* DOMAIN GRID */
 .dash-domain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 8px; }
-.dash-domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; display: block; transition: transform 250ms var(--ease-snap), border-color 250ms ease, box-shadow 250ms ease, background 250ms ease; }
-.dash-domain-card:hover { border-color: var(--electric-mid); transform: translateY(-3px); background: var(--card); box-shadow: 0 16px 48px rgba(6, 182, 212, 0.10); }
+.dash-domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px; text-decoration: none; display: block; transition: transform 250ms var(--ease-snap), border-color 250ms ease, box-shadow 250ms ease, background 250ms ease; }
+.dash-domain-card:hover { border-color: var(--electric-mid); transform: translateY(-3px); background: var(--card); box-shadow: 0 16px 48px rgba(127, 196, 255, 0.10); }
 .dash-domain-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.dash-domain-code { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
-.dash-domain-weight { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+.dash-domain-code { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.dash-domain-weight { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
 .dash-domain-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
-.dash-domain-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--subtle); margin-bottom: 12px; }
+.dash-domain-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--subtle); margin-bottom: 12px; }
 .dash-domain-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 6px; overflow: hidden; }
 .dash-domain-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
-.dash-domain-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+.dash-domain-pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
 
 /* QUICK GRID */
 .dash-quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.dash-quick-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; transition: transform 250ms var(--ease-snap), border-color 250ms ease, box-shadow 250ms ease, background 250ms ease; }
-.dash-quick-card:hover { border-color: rgba(0,229,255,0.34); background: var(--card); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,229,255,0.08); }
+.dash-quick-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; transition: transform 250ms var(--ease-snap), border-color 250ms ease, box-shadow 250ms ease, background 250ms ease; }
+.dash-quick-card:hover { border-color: rgba(127, 196, 255,0.34); background: var(--card); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(127, 196, 255,0.08); }
 .dash-quick-icon { font-size: 28px; }
-.dash-quick-title { font-size: 16px; font-weight: 800; color: white; }
+.dash-quick-title { font-size: 16px; font-weight: 700; color: var(--white); }
 .dash-quick-sub { font-size: 13px; color: var(--subtle); line-height: 1.5; }
 
 @media (max-width: 900px) {
   .dash-hero { flex-direction: column; padding: 28px 24px; }
-  .dash-score-ring { display: none; }
+  .dash-hero-right { display: none; }
   .dash-stats { grid-template-columns: repeat(2, 1fr); }
   .dash-domain-grid { grid-template-columns: repeat(2, 1fr); }
   .dash-quick-grid { grid-template-columns: 1fr; }
@@ -355,7 +332,7 @@ const readiness = Math.min(100, Math.round((lessonComp * 0.4 + quizComp * 0.4 + 
 
 // Update score ring
 const ring = document.querySelector('.dash-score-ring') as HTMLElement;
-if (ring) ring.style.background = `conic-gradient(#06b6d4 ${readiness * 3.6}deg, #1a1a30 0deg)`;
+if (ring) ring.style.background = `conic-gradient(#7FC4FF ${readiness * 3.6}deg, rgba(111, 211, 255, .2) 0deg)`;
 
 // Hide D0 banner if user has done some lessons
 if (doneLessons > 3) {
