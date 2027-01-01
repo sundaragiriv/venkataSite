@@ -1,6 +1,32 @@
 ---
-const cards = [
-  ['SAP and enterprise', ['SAP S/4HANA', 'SAP BTP', 'SAP CPI', 'Field Service Management', 'OTC processes', 'System integration', 'Solution architecture']],
+/** SAP areas and the question Raj starts with in each. Expertise only: no clients, projects or results. */
+const areas = [
+  ['S/4HANA Service', 'Service orders, contracts, warranty and billing in the core.', 'What has to be true before this job can be invoiced?'],
+  ['Asset management', 'Installed base, maintenance and the history of every machine.', 'Which physical machine is this, exactly?'],
+  ['Field Service Management', 'Scheduling, dispatch, mobile work and parts.', 'What order does the technician confirm against?'],
+  ['Order to cash', 'Sales and distribution, from quote and order to billing and credits.', 'Where does someone still retype a number?'],
+  ['CPQ and pricing', 'Product rules, contract prices, quotes and approvals.', 'Which system is allowed to set the price?'],
+  ['Retail pricing and promotions', 'Regular, markdown and promotional prices across stores and online.', 'Does the register agree with the website?'],
+  ['Sales and Service Cloud', 'Accounts, opportunities, cases and the move from V1 to V2.', 'Who owns the customer record when two systems disagree?'],
+  ['SAP Commerce', 'B2B and B2C storefronts tied to real prices, stock and orders.', 'What must a buyer be able to do without calling you?'],
+  ['Customer data', 'Identity, consent and one profile across channels.', 'Did this person agree to that?'],
+  ['BTP and integration', 'Cloud Integration, APIs, events and extension apps.', 'What happens to this message when the other side is down?'],
+  ['Clean core and migration', 'Moving from ECC to S/4HANA and retiring custom code.', 'Would you build this again today?'],
+  ['AI in SAP', 'Joule, agents and the data and controls behind them.', 'What will the agent do when the master data is wrong?'],
+] as const;
+
+/** From Raj's LinkedIn profile. Years are the issue dates; several are for older product releases. */
+const certifications = [
+  ['SAP Service Cloud', '2020'],
+  ['SAP Commerce Cloud', '2020'],
+  ['SAP Marketing Cloud', '2020'],
+  ['SAP Hybris Commerce, developer', '2017'],
+  ['SAP Hybris Commerce, business analyst', '2017'],
+  ['SAP Cloud for Sales', '2017'],
+  ['SAP CRM', '2015'],
+] as const;
+
+const also = [
   ['AI architecture', ['Claude API', 'Agentic architecture', 'Multi-agent systems', 'MCP integration', 'Prompt engineering']],
   ['Teaching', ['Curriculum design', 'Video lessons', 'Technical writing', 'Learning platforms']],
 ] as const;
@@ -8,23 +34,46 @@ const cards = [
 
 <section id="expertise" class="brand-wrap brand-section">
   <span class="eyebrow">Expertise</span>
-  <h2>What I <em>bring</em></h2>
-  <div class="cards">
-    {cards.map(([title, items]) => (
-      <div class="index-card">
+  <h2>SAP, <em>end to end</em></h2>
+  <p class="copy lede">After 25 years, I know where each area meets the next. This is the question I start with in each one.</p>
+
+  <ul class="areas">
+    {areas.map(([name, scope, question]) => (
+      <li>
+        <h3>{name}</h3>
+        <p>{scope}</p>
+        <p class="question">{question}</p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="also">
+    <div class="certs">
+      <h3>Certified by SAP</h3>
+      <ul>{certifications.map(([name, year]) => <li><span>{name}</span><span>{year}</span></li>)}</ul>
+    </div>
+    {also.map(([title, items]) => (
+      <div>
         <h3>{title}</h3>
-        <ul>{items.map((i) => <li>{i}</li>)}</ul>
+        <ul class="tags">{items.map((i) => <li class="tag-blue">{i}</li>)}</ul>
       </div>
     ))}
   </div>
 </section>
 
 <style>
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin-top: 44px; }
-  .index-card { background: var(--card) repeating-linear-gradient(transparent 0 31px, rgba(111, 211, 255, .1) 31px 32px); }
-  .index-card:nth-child(odd) { transform: rotate(-.6deg); }
-  .index-card:nth-child(even) { transform: rotate(.6deg); }
-  h3 { margin: 0; padding-bottom: 20px; font-size: 32px; line-height: 38px; }
-  ul { margin: 0; padding: 0; list-style: none; }
-  li { font-size: 17px; line-height: 32px; }
+  .lede { margin-top: 22px; }
+  .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 44px; margin: 52px 0 0; padding: 0; list-style: none; }
+  .areas li { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 2px solid var(--rule-strong); }
+  h3 { margin: 0; font-size: 33px; line-height: 1.08; }
+  .areas p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--subtle); }
+  .areas .question { margin-top: 6px; font-family: var(--font-hand); font-size: 27px; line-height: 1.12; color: var(--pencil); text-wrap: balance; }
+  .also { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px 64px; margin-top: 64px; padding: clamp(26px, 3.4vw, 44px); background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 0 1px var(--rule); }
+  .certs { grid-row: span 2; }
+  .certs ul { margin: 14px 0 0; padding: 0; list-style: none; }
+  .certs li { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--rule-strong); font-size: 17px; line-height: 1.4; color: var(--text); }
+  .certs li span:last-child { color: var(--subtle); }
+  .also .tags { margin-top: 18px; }
+  @media (max-width: 900px) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .areas, .also { grid-template-columns: minmax(0, 1fr); } .areas { gap: 34px; } }
 </style>

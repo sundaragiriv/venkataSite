@@ -1,0 +1,44 @@
+---
+/**
+ * Companies Raj has worked with. Names only, in alphabetical order so the list does not match the order of the projects: never link a company to a project story, a result or a quote.
+ * To show a logo, put the company's own file in public/clients/ and set `logo` to its path.
+ */
+const clients: { name: string; logo?: string }[] = [
+  { name: 'Apple' },
+  { name: 'Carestream' },
+  { name: 'Carlisle' },
+  { name: 'Clark County' },
+  { name: 'Costco' },
+  { name: 'H.B. Fuller' },
+  { name: 'Honeywell' },
+  { name: 'IBM' },
+  { name: 'Idaho Power' },
+  { name: 'L.B. Foster' },
+  { name: 'Lenovo' },
+  { name: 'Nike' },
+  { name: 'Pearson' },
+  { name: 'Sciens' },
+  { name: 'Synthes' },
+  { name: 'Weyerhaeuser' },
+  { name: 'Yaskawa' },
+  { name: 'Zoox' },
+];
+---
+
+<section id="clients" class="brand-wrap brand-section">
+  <h2>Who I have <em>worked with</em></h2>
+  <ul>
+    {clients.map((c) => (
+      <li>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : c.name}</li>
+    ))}
+  </ul>
+  <p class="note">Directly or through a consulting partner. Names and trademarks belong to their owners, and listing them does not imply endorsement.</p>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 48px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--rule-strong); }
+  li { display: flex; align-items: center; min-height: 86px; border-bottom: 1px solid var(--rule-strong); font-family: var(--font-body); font-size: clamp(23px, 2.2vw, 30px); font-weight: 600; color: var(--text); }
+  li img { max-width: 190px; max-height: 52px; object-fit: contain; object-position: left; }
+  .note { margin: 22px 0 0; max-width: 68ch; font-size: 16px; line-height: 1.5; color: var(--subtle); }
+  @media (max-width: 620px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } li { min-height: 66px; font-size: 20px; } }
+</style>

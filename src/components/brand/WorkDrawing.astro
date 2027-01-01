@@ -1,0 +1,55 @@
+---
+/** A small blueprint drawing of the idea behind each project. */
+interface Props { kind: 'outside' | 'converge' | 'shared' | 'offline'; alt: string }
+const { kind, alt } = Astro.props;
+---
+
+<svg class="drawing" viewBox="0 0 360 200" role="img" aria-label={alt}>
+  {kind === 'outside' && (
+    <>
+      <g class="b"><circle cx="34" cy="40" r="20" /><circle cx="34" cy="100" r="20" /><circle cx="34" cy="160" r="20" /></g>
+      <g class="b"><path d="M24 40h6l4-8 5 15 3-7h4M24 100h6l4-8 5 15 3-7h4M24 160h6l4-8 5 15 3-7h4" /></g>
+      <g class="o"><path d="M54 40c32 0 32 60 62 60M54 100h62M54 160c32 0 32-60 62-60" /><rect x="116" y="58" width="92" height="84" stroke-dasharray="7 6" /><path d="M208 100h34M234 92l9 8-9 8" /></g>
+      <g class="w"><rect x="246" y="40" width="106" height="120" /><path d="M246 66h106" /></g>
+      <text class="to" x="162" y="96">Machine</text><text class="to" x="162" y="115">logic</text>
+      <text x="299" y="109">SAP core</text><text class="s" x="299" y="129">unchanged</text>
+    </>
+  )}
+  {kind === 'converge' && (
+    <>
+      <g class="b"><path d="M8 24c60 0 40 50 90 42s50 34 102 34M8 62c50 0 50-34 96-20s46 58 96 58M8 100c40 0 50 34 90 20s52-20 102-20M8 138c60 0 40-46 92-40s50 2 100 2M8 176c50 0 60-30 100-52s42-24 92-24" /></g>
+      <g class="o"><path class="t" d="M200 100h138M328 88l13 12-13 12" /><circle cx="200" cy="100" r="8" class="f" /></g>
+      <text class="s" x="62" y="196">Each division</text><text class="to" x="268" y="80">One model</text>
+    </>
+  )}
+  {kind === 'shared' && (
+    <>
+      <g class="b"><rect x="18" y="62" width="48" height="76" /><rect x="86" y="30" width="48" height="108" /><rect x="154" y="48" width="48" height="90" /><rect x="222" y="18" width="48" height="120" /><rect x="290" y="74" width="48" height="64" /></g>
+      <g class="o"><path d="M42 138v14M110 138v14M178 138v14M246 138v14M314 138v14" /><rect x="8" y="152" width="342" height="38" /></g>
+      <text class="to" x="179" y="177">One design</text>
+    </>
+  )}
+  {kind === 'offline' && (
+    <>
+      <g class="b"><path class="t" d="M8 100h104M248 100h104" /><path d="M30 76a26 26 0 0 1 36 0M38 86a14 14 0 0 1 20 0M294 76a26 26 0 0 1 36 0M302 86a14 14 0 0 1 20 0" /></g>
+      <g class="b dim"><path d="M112 100h22M226 100h22" stroke-dasharray="4 7" /></g>
+      <g class="o"><rect x="134" y="14" width="92" height="172" rx="12" /><path d="M168 172h24" /></g>
+      <text x="180" y="58">Order</text><text x="180" y="94">Parts</text><text x="180" y="130">History</text>
+      <text class="s" x="48" y="128">Online</text><text class="s" x="312" y="128">Synced</text>
+    </>
+  )}
+</svg>
+
+<style>
+  .drawing { display: block; width: 100%; height: auto; overflow: visible; }
+  g { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .b { stroke: var(--brand); }
+  .o { stroke: var(--orange); }
+  .w { stroke: var(--text); }
+  .dim { opacity: .6; }
+  .t { stroke-width: 4; }
+  .f { fill: var(--orange); }
+  text { font-family: var(--font-body); font-size: 16px; font-weight: 600; text-anchor: middle; fill: var(--text); }
+  .to { fill: var(--pencil); }
+  .s { font-size: 15px; font-weight: 400; fill: var(--subtle); }
+</style>

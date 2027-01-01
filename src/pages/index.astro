@@ -6,6 +6,9 @@ import StorySection from '../components/brand/StorySection.astro';
 import PlatformSection from '../components/brand/PlatformSection.astro';
 import ExpertiseSection from '../components/brand/ExpertiseSection.astro';
 import ContactSection from '../components/brand/ContactSection.astro';
+import WorkSection from '../components/brand/WorkSection.astro';
+import ServiceMap from '../components/brand/ServiceMap.astro';
+import ClientsSection from '../components/brand/ClientsSection.astro';
 import BrandFooter from '../components/brand/BrandFooter.astro';
 
 const personLd = {
@@ -22,6 +25,14 @@ const personLd = {
   ],
   knowsAbout: [
     'SAP S/4HANA',
+    'SAP S/4HANA Service',
+    'SAP Field Service Management',
+    'SAP Sales Cloud and Service Cloud',
+    'SAP CPQ',
+    'SAP Commerce Cloud',
+    'SAP BTP',
+    'SAP asset management',
+    'Order to cash',
     'Enterprise Architecture',
     'AI Architecture',
     'Claude API',
@@ -46,8 +57,11 @@ const orgLd = {
 <BrandLayout jsonLd={[personLd, orgLd]}>
   <BrandNav />
   <Hero />
-  <StorySection />
+  <WorkSection />
+  <ServiceMap />
   <ExpertiseSection />
+  <StorySection />
+  <ClientsSection />
   <PlatformSection />
   <ContactSection />
   <BrandFooter />
