@@ -12,8 +12,8 @@ interface Props {
 }
 
 const {
-  title = 'Architect Zero — Sign in',
-  description = 'Sign in to Architect Zero — the free LMS for technical certifications, starting with CCA Foundations.',
+  title = 'architectZERO — Sign in',
+  description = 'Sign in to architectZERO — the free LMS for technical certifications, starting with CCA Foundations.',
   showSignedInRedirect = true,
 } = Astro.props;
 ---
@@ -36,12 +36,8 @@ const {
 </div>
 
 <main class="auth-main">
-  <a href="/architect-zero/" class="auth-logo" aria-label="Architect Zero home">
-    <img src="/architect-zero/mark.png" alt="" width="96" height="96" class="az-mark" />
-    <div class="auth-logo-text">
-      <span class="auth-logo-name">Architect</span>
-      <span class="auth-logo-zero">Zero</span>
-    </div>
+  <a href="/architect-zero/" class="auth-logo" aria-label="architectZERO home">
+    <img src="/brand/architectzero-logo.webp" alt="architectZERO" width="800" height="700" class="auth-logo-img" />
   </a>
 
   <div class="auth-card">
@@ -93,8 +89,6 @@ const {
     .auth-picture { display: none; }
   }
 
-  .az-mark { width: 52px; height: 52px; }
-
   .auth-main {
     min-height: 100vh;
     display: flex;
@@ -104,29 +98,13 @@ const {
     padding: 48px 0;
     gap: 28px;
   }
+  .auth-logo-img { width: 240px; height: auto; }
   .auth-logo {
     display: flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
     color: inherit;
-  }
-  .auth-logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-  }
-  .auth-logo-name {
-    font-family: var(--font-display);
-    font-size: 28px;
-    letter-spacing: 0;
-    color: var(--white);
-  }
-  .auth-logo-zero {
-    font-family: var(--font-display);
-    font-size: 28px;
-    letter-spacing: 0;
-    color: var(--pencil);
   }
   .auth-card {
     width: 100%;

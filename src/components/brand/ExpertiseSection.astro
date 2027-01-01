@@ -1,15 +1,14 @@
 ---
 const cards = [
-  ['Enterprise Foundation', ['SAP S/4HANA', 'SAP BTP', 'SAP FSM', 'SAP CPI', 'OTC Processes', 'System Integration', 'Solution Architecture', 'Enterprise Design', 'Field Service Mgmt', 'API Design']],
-  ['AI Frontier', ['Claude API', 'Agentic Architecture', 'MCP Integration', 'Claude Code', 'Prompt Engineering', 'Multi-Agent Systems', 'LLM Orchestration', 'AI System Design', 'CCA Certification', 'AI Education']],
-  ['Building With', ['React / Next.js', 'Vanilla HTML/CSS/JS', 'Progressive Web Apps', 'GitHub / Netlify', 'REST APIs', 'JSON Schemas', 'CI/CD Pipelines', 'HeyGen AI Video', 'Gamma Pro', 'Opus Clip']],
-  ['Teaching', ['YouTube Education', 'Curriculum Design', 'Adaptive Learning', 'Technical Writing', 'AI-Generated Video', 'LMS Platforms', 'Architect Zero', 'PWA / Offline Study', 'Gamified Learning', 'Zero to Certified']],
+  ['SAP and enterprise', ['SAP S/4HANA', 'SAP BTP', 'SAP CPI', 'Field Service Management', 'OTC processes', 'System integration', 'Solution architecture']],
+  ['AI architecture', ['Claude API', 'Agentic architecture', 'Multi-agent systems', 'MCP integration', 'Prompt engineering']],
+  ['Teaching', ['Curriculum design', 'Video lessons', 'Technical writing', 'Learning platforms']],
 ] as const;
 ---
 
 <section id="expertise" class="brand-wrap brand-section">
   <span class="eyebrow">Expertise</span>
-  <h2>What I <em>build with</em></h2>
+  <h2>What I <em>bring</em></h2>
   <div class="cards">
     {cards.map(([title, items]) => (
       <div class="index-card">
@@ -21,7 +20,7 @@ const cards = [
 </section>
 
 <style>
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; margin-top: 44px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin-top: 44px; }
   .index-card { background: var(--card) repeating-linear-gradient(transparent 0 31px, rgba(111, 211, 255, .1) 31px 32px); }
   .index-card:nth-child(odd) { transform: rotate(-.6deg); }
   .index-card:nth-child(even) { transform: rotate(.6deg); }

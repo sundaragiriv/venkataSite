@@ -3,6 +3,7 @@ import { ViewTransitions } from 'astro:transitions';
 import ImportPrompt from '../components/auth/ImportPrompt.astro';
 import AzFooter from '../components/AzFooter.astro';
 import SeoMeta from '../components/SeoMeta.astro';
+import Wordmark from '../components/Wordmark.astro';
 import Fonts from '../components/Fonts.astro';
 import '../styles/global.css';
 
@@ -14,8 +15,8 @@ interface Props {
 }
 
 const {
-  title = 'Architect Zero — CCA Foundations',
-  description = 'Architect Zero — an LMS for technical certifications. First series: Claude Certified Architect (CCA) exam prep. 114 lessons, 108 quiz questions, 90 flashcards, free.',
+  title = 'architectZERO — CCA Foundations',
+  description = 'architectZERO — an LMS for technical certifications. First series: Claude Certified Architect (CCA) exam prep. 114 lessons, 108 quiz questions, 90 flashcards, free.',
   ogImage,
   jsonLd = null,
 } = Astro.props;
@@ -44,7 +45,7 @@ function isActive(href: string) {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <meta name="apple-mobile-web-app-title" content="Architect Zero"/>
+  <meta name="apple-mobile-web-app-title" content="architectZERO"/>
   <meta name="theme-color" content="#060F1F"/>
   <link rel="manifest" href="/manifest.webmanifest"/>
   <ViewTransitions />
@@ -113,12 +114,8 @@ function isActive(href: string) {
     </a>
 
     <!-- Logo -->
-    <a href="/architect-zero/" class="sidebar-logo">
-      <img src="/architect-zero/mark.png" alt="" width="96" height="96" class="az-mark" />
-      <div class="sidebar-logo-text">
-        <div class="sidebar-logo-name">Architect</div>
-        <div class="sidebar-logo-zero">Zero</div>
-      </div>
+    <a href="/architect-zero/" class="sidebar-logo" aria-label="architectZERO dashboard">
+      <Wordmark size="26px" />
     </a>
 
     <!-- Series pill -->
@@ -186,7 +183,7 @@ function isActive(href: string) {
       <div class="topbar-left">
         <a href="/" class="topbar-umbrella" aria-label="venkata.info">venkata.info</a>
         <a href="/architect-zero/" class="topbar-logo">
-          Architect <span class="az-zero">Zero</span>
+          <Wordmark size="24px" />
         </a>
       </div>
       <div class="topbar-right">
@@ -224,7 +221,7 @@ function isActive(href: string) {
   <div id="mobile-menu" style="display:none">
     <div class="mobile-menu-header">
       <span class="font-display text-white" style="font-size:26px">
-        Architect <span class="az-zero">Zero</span>
+        <Wordmark size="24px" />
       </span>
       <button onclick="toggleMobileMenu()" style="background:none;border:none;color:#A9BFDD;font-size:20px;cursor:pointer">✕</button>
     </div>
@@ -495,8 +492,6 @@ function isActive(href: string) {
 </script>
 
 <style is:global>
-  .az-mark { width: 44px; height: 44px; flex-shrink: 0; }
-  .az-zero { color: var(--pencil); }
   .sidebar-account-row {
     display: flex;
     align-items: center;

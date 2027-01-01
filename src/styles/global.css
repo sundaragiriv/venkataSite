@@ -171,22 +171,6 @@ body::before {
   border-bottom: 1px solid var(--border);
   text-decoration: none;
 }
-.sidebar-logo-mark { flex-shrink: 0; }
-.sidebar-logo-text { display: flex; flex-direction: column; gap: 0; }
-.sidebar-logo-name {
-  font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: 0;
-  color: var(--white);
-  line-height: 1;
-}
-.sidebar-logo-zero {
-  font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: 0;
-  color: var(--pencil);
-  line-height: 1;
-}
 
 .sidebar-channel {
   display: flex;
