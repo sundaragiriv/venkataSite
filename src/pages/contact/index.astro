@@ -13,7 +13,7 @@ import SocialIcons from '../../components/SocialIcons.astro';
       <h1>Get in touch</h1>
       <p class="contact-sub">
         Architect Zero feedback, consulting inquiries, partnerships, or just
-        a hello. Pick a channel that fits.
+        a hello &mdash; pick a channel that fits.
       </p>
     </header>
 
@@ -44,7 +44,7 @@ import SocialIcons from '../../components/SocialIcons.astro';
           <p id="contact-error" class="form-error" role="alert" aria-live="polite"></p>
           <p id="contact-info" class="form-info" style="display:none"></p>
 
-          <button type="submit" class="btn-primary">Send message</button>
+          <button type="submit" class="btn-primary">Send message &rarr;</button>
         </form>
       </section>
 
@@ -141,13 +141,13 @@ import SocialIcons from '../../components/SocialIcons.astro';
 
     if (error) {
       showError('Could not send message right now. Please email sundaragiriv@gmail.com directly.');
-      if (submit) { submit.disabled = false; submit.textContent = 'Send message'; }
+      if (submit) { submit.disabled = false; submit.textContent = 'Send message →'; }
       return;
     }
 
     showInfo("Message sent. I'll be in touch.");
     form.reset();
-    if (submit) { submit.disabled = false; submit.textContent = 'Send message'; }
+    if (submit) { submit.disabled = false; submit.textContent = 'Send message →'; }
   });
 </script>
 

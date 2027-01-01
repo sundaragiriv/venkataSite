@@ -1,11 +1,15 @@
 ---
 import BrandLayout from '../layouts/BrandLayout.astro';
+import BrandNav from '../components/brand/BrandNav.astro';
 import Hero from '../components/brand/Hero.astro';
 import StorySection from '../components/brand/StorySection.astro';
-import OriginalSection from '../components/brand/OriginalSection.astro';
+import BuildingSection from '../components/brand/BuildingSection.astro';
+import SeriesSection from '../components/brand/SeriesSection.astro';
+import StudyAppSection from '../components/brand/StudyAppSection.astro';
 import InstallSection from '../components/brand/InstallSection.astro';
 import ExpertiseSection from '../components/brand/ExpertiseSection.astro';
 import ContactSection from '../components/brand/ContactSection.astro';
+import BrandFooter from '../components/brand/BrandFooter.astro';
 
 const personLd = {
   '@context': 'https://schema.org',
@@ -14,7 +18,7 @@ const personLd = {
   url: 'https://venkata.info',
   image: 'https://venkata.info/Avatar.jpeg',
   jobTitle: 'SAP Seasoned Specialist, AI Educator',
-  description: 'SAP Seasoned Specialist with 25 years of experience; creator of Architect Zero — an LMS for technical certifications.',
+  description: '25 years of enterprise architecture; creator of Architect Zero — an LMS for technical certifications.',
   sameAs: [
     'https://linkedin.com/in/sundaragiri',
     'https://youtube.com/@architectZero-LMS',
@@ -43,10 +47,14 @@ const orgLd = {
 ---
 
 <BrandLayout jsonLd={[personLd, orgLd]}>
+  <BrandNav />
   <Hero />
   <StorySection />
-  <OriginalSection />
+  <BuildingSection />
+  <SeriesSection />
+  <StudyAppSection />
   <InstallSection />
   <ExpertiseSection />
   <ContactSection />
+  <BrandFooter />
 </BrandLayout>

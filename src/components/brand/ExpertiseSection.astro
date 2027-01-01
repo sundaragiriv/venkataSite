@@ -1,14 +1,15 @@
 ---
 const cards = [
-  ['Enterprise', ['SAP S/4HANA', 'SAP BTP', 'SAP FSM', 'SAP CPI', 'Order to cash', 'System integration', 'Solution architecture']],
-  ['AI', ['Claude API', 'Claude Code', 'Agentic architecture', 'Multi-agent systems', 'MCP integration', 'Prompt engineering', 'LLM orchestration']],
-  ['Building with', ['React and Next.js', 'HTML, CSS and JavaScript', 'Progressive web apps', 'REST APIs', 'JSON schemas', 'CI/CD pipelines', 'AI video tools']],
-  ['Teaching', ['Curriculum design', 'Adaptive learning', 'Technical writing', 'YouTube education', 'AI-generated video', 'Gamified learning', 'Offline study']],
+  ['Enterprise Foundation', ['SAP S/4HANA', 'SAP BTP', 'SAP FSM', 'SAP CPI', 'OTC Processes', 'System Integration', 'Solution Architecture', 'Enterprise Design', 'Field Service Mgmt', 'API Design']],
+  ['AI Frontier', ['Claude API', 'Agentic Architecture', 'MCP Integration', 'Claude Code', 'Prompt Engineering', 'Multi-Agent Systems', 'LLM Orchestration', 'AI System Design', 'CCA Certification', 'AI Education']],
+  ['Building With', ['React / Next.js', 'Vanilla HTML/CSS/JS', 'Progressive Web Apps', 'GitHub / Netlify', 'REST APIs', 'JSON Schemas', 'CI/CD Pipelines', 'HeyGen AI Video', 'Gamma Pro', 'Opus Clip']],
+  ['Teaching', ['YouTube Education', 'Curriculum Design', 'Adaptive Learning', 'Technical Writing', 'AI-Generated Video', 'LMS Platforms', 'Architect Zero', 'PWA / Offline Study', 'Gamified Learning', 'Zero to Certified']],
 ] as const;
 ---
 
 <section id="expertise" class="brand-wrap brand-section">
-  <h2>What I build with</h2>
+  <span class="eyebrow">Expertise</span>
+  <h2>What I <em>build with</em></h2>
   <div class="cards">
     {cards.map(([title, items]) => (
       <div class="index-card">
@@ -21,7 +22,7 @@ const cards = [
 
 <style>
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; margin-top: 44px; }
-  .index-card { padding: 26px 28px; background: var(--card) repeating-linear-gradient(transparent 0 31px, rgba(111, 211, 255, .1) 31px 32px); box-shadow: 0 12px 32px rgba(0, 0, 0, .45), 0 0 0 1px var(--rule); }
+  .index-card { background: var(--card) repeating-linear-gradient(transparent 0 31px, rgba(111, 211, 255, .1) 31px 32px); }
   .index-card:nth-child(odd) { transform: rotate(-.6deg); }
   .index-card:nth-child(even) { transform: rotate(.6deg); }
   h3 { margin: 0; padding-bottom: 20px; font-size: 32px; line-height: 38px; }

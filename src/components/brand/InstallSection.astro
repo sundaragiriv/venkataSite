@@ -1,29 +1,50 @@
 ---
-const platforms = [
-  { name: 'iPhone or iPad', steps: ['Open <strong>venkata.info/architect-zero/</strong> in Safari', 'Tap the <strong>Share</strong> button (square with arrow up)', 'Scroll down and tap <strong>Add to Home Screen</strong>', 'Tap <strong>Add</strong> in the top right'] },
-  { name: 'Android', steps: ['Open <strong>venkata.info/architect-zero/</strong> in Chrome', 'Tap the menu (<strong>⋮</strong>) in the top right', 'Tap <strong>Install app</strong> (or <strong>Add to Home Screen</strong>)', 'Confirm <strong>Install</strong>'] },
-];
 ---
 
 <section id="install" class="brand-wrap brand-section">
-  <h2>Keep it on your <em>home screen</em></h2>
-  <p class="copy lead">Architect Zero installs from the browser, with no app store. It works offline, and your progress syncs when you are back online.</p>
+  <span class="eyebrow">Install on your phone</span>
+  <h2>Architect Zero <em>on your home screen</em></h2>
+
   <div class="install-grid">
-    {platforms.map((p) => (
-      <div>
-        <h3>{p.name}</h3>
-        <ol>{p.steps.map((s) => <li><span set:html={s} /></li>)}</ol>
-      </div>
-    ))}
+    <div class="install-card">
+      <div class="eyebrow">iOS · Safari</div>
+      <h3>Install on iPhone or iPad</h3>
+      <ol>
+        <li><span>Open <strong>venkata.info/architect-zero/</strong> in Safari</span></li>
+        <li><span>Tap the <strong>Share</strong> button (square with arrow up)</span></li>
+        <li><span>Scroll down and tap <strong>Add to Home Screen</strong></span></li>
+        <li><span>Tap <strong>Add</strong> in the top right</span></li>
+      </ol>
+      <p class="install-note">Works offline once installed. Sync stays live when online.</p>
+    </div>
+
+    <div class="install-card">
+      <div class="eyebrow">Android · Chrome</div>
+      <h3>Install on Android</h3>
+      <ol>
+        <li><span>Open <strong>venkata.info/architect-zero/</strong> in Chrome</span></li>
+        <li><span>Tap the menu (<strong>⋮</strong>) in the top right</span></li>
+        <li><span>Tap <strong>Install app</strong> (or <strong>Add to Home Screen</strong>)</span></li>
+        <li><span>Confirm <strong>Install</strong></span></li>
+      </ol>
+      <p class="install-note">Native-feeling app icon. Push notifications when enabled.</p>
+    </div>
   </div>
+
+  <p class="install-fine">
+    Architect Zero is a Progressive Web App &mdash; no App Store / Play Store download
+    required. Native iOS &amp; Android wrappers may follow if there's demand.
+  </p>
 </section>
 
 <style>
-  .lead { margin-top: 20px; }
-  .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 64px; margin-top: 44px; }
+  .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px 64px; margin-top: 44px; }
+  .eyebrow { margin-bottom: 8px; }
   h3 { margin: 0 0 12px; font-size: 32px; line-height: 1.15; }
   ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-  li { counter-increment: step; display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.5; color: var(--subtle); }
+  li { counter-increment: step; display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--subtle); }
   li::before { content: counter(step); flex: 0 0 20px; font-family: var(--font-hand); font-size: 28px; font-weight: 700; line-height: 1; color: var(--pencil); }
-  li :global(strong) { color: var(--text); font-weight: 600; }
+  strong { color: var(--text); font-weight: 600; }
+  .install-note { margin: 16px 0 0; font-size: 16px; color: var(--brand); }
+  .install-fine { max-width: 62ch; margin: 36px 0 0; font-size: 16px; color: var(--subtle); }
 </style>

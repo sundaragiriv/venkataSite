@@ -3,23 +3,116 @@ import SocialIcons from '../SocialIcons.astro';
 ---
 
 <footer class="brand-footer">
-  <div class="brand-wrap footer-row">
-    <a href="/" class="wordmark">venkata<span>.info</span></a>
-    <nav aria-label="Footer">
-      <a href="/architect-zero/">Architect Zero</a>
+  <div class="footer-top">
+    <div class="footer-newsletter">
+      <div class="eyebrow">Stay in the loop</div>
+      <p class="copy">
+        New series drops, video episodes, and major updates &mdash; one email when there's
+        something worth saying. No spam, easy unsubscribe.
+      </p>
+      <form id="newsletter-form" class="newsletter-form" novalidate>
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          aria-label="Email address"
+        />
+        <button type="submit" class="newsletter-submit">Subscribe &rarr;</button>
+        <p id="newsletter-msg" class="newsletter-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-logo">
+      <a href="/">VENKATA.INFO</a>
+      <span class="footer-logo-sep">||</span>
+      <a href="/architect-zero/">ARCHITECT <span class="footer-logo-accent">ZERO</span></a>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <SocialIcons size={20} variant="bright" />
-    <span>© 2026 Venkata Sundaragiri</span>
+    <div class="footer-social"><SocialIcons size={20} variant="bright" /></div>
+    <div class="footer-copy">© 2026 Venkata Sundaragiri</div>
   </div>
 </footer>
 
+<script>
+  import { supabase } from '../../lib/supabase';
+
+  const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const msg = document.getElementById('newsletter-msg');
+
+  function show(text: string, ok: boolean) {
+    if (!msg) return;
+    msg.textContent = text;
+    msg.dataset.state = ok ? 'ok' : 'err';
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (msg) { msg.textContent = ''; delete msg.dataset.state; }
+    const data = new FormData(form);
+    const email = String(data.get('email') || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      show('Enter a valid email address.', false);
+      return;
+    }
+
+    const submit = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submit) { submit.disabled = true; submit.textContent = 'Subscribing...'; }
+
+    const { data: session } = await supabase.auth.getSession();
+    const userId = session.session?.user.id ?? null;
+
+    const { error } = await supabase.from('newsletter_subscribers').insert({
+      email,
+      source: 'footer',
+      user_id: userId,
+    });
+
+    if (error) {
+      // 23505 = unique_violation. Treat existing subscription as success-ish.
+      if (error.code === '23505') {
+        show("You're already subscribed. Thanks for being here.", true);
+        form.reset();
+      } else {
+        show('Could not subscribe right now. Try again in a minute.', false);
+      }
+    } else {
+      show("Subscribed. We'll be in touch when there's news.", true);
+      form.reset();
+    }
+
+    if (submit) { submit.disabled = false; submit.textContent = 'Subscribe →'; }
+  });
+</script>
+
 <style>
   .brand-footer { border-top: 1px solid var(--rule-strong); }
-  .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-top: 28px; padding-bottom: 36px; font-size: 16px; color: var(--subtle); }
-  nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
-  nav a { display: inline-flex; align-items: center; min-height: 44px; }
-  nav a:hover { color: var(--brand); }
+  .footer-top, .footer-bottom { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+  .footer-top { padding-block: 48px 40px; }
+  .footer-newsletter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; gap: 0 80px; }
+  .footer-newsletter .eyebrow { grid-column: 1 / -1; }
+  .newsletter-form { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; }
+  .newsletter-form input { flex: 1 1 180px; min-width: 0; min-height: 50px; padding: 0 16px; font: inherit; color: var(--text); background: var(--bg-0); border: 1px solid var(--field); border-radius: 8px; }
+  .newsletter-form input::placeholder { color: var(--subtle); opacity: 1; }
+  .newsletter-submit { min-height: 50px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--text); color: var(--bg-0); font: inherit; font-weight: 600; cursor: pointer; }
+  .newsletter-submit:hover { background: var(--pencil); }
+  .newsletter-submit:disabled { opacity: .6; cursor: progress; }
+  .newsletter-msg { flex-basis: 100%; margin: 0; min-height: 24px; font-size: 16px; color: var(--subtle); }
+  .newsletter-msg[data-state='ok'] { color: var(--mint); }
+  .newsletter-msg[data-state='err'] { color: var(--signal); }
+  .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-block: 24px 36px; border-top: 1px solid var(--rule); font-size: 16px; color: var(--subtle); }
+  .footer-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-family: var(--font-display); font-size: 24px; color: var(--text); }
+  .footer-logo a { display: inline-flex; align-items: center; gap: .25em; min-height: 44px; }
+  .footer-logo-sep { color: var(--rule-strong); }
+  .footer-logo-accent { color: var(--pencil); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-links a:hover, .footer-logo a:hover { color: var(--brand); }
 </style>
