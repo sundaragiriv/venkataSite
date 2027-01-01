@@ -62,7 +62,7 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
     {firstLesson && firstLessonSlug && (
       <a id="domain-resume-cta" href={`/architect-zero/learn/${domain.id}/${firstLessonSlug}`}
         class="domain-resume-btn"
-        style={`background:${domain.color};color:#04040a`}>
+        style={`background:${domain.color};color:#060F1F`}>
         Start →
       </a>
     )}
@@ -92,7 +92,7 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 
 .domain-back {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   text-decoration: none;
   display: inline-block;
@@ -104,7 +104,7 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 .domain-hero {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 32px;
   margin-bottom: 28px;
 }
@@ -117,13 +117,13 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 }
 .domain-hero-code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 .domain-hero-weight {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 4px;
@@ -131,15 +131,15 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 }
 .domain-hero-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 1px;
 }
 .domain-hero-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: clamp(32px, 4vw, 48px);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 60px);
   color: var(--white);
-  letter-spacing: 2px;
+  letter-spacing: 0;
   line-height: 1.05;
   margin-bottom: 14px;
 }
@@ -155,15 +155,15 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
   margin-bottom: 24px;
 }
 .domain-stat-num {
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: var(--font-display);
   font-size: 36px;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   line-height: 1;
   margin-bottom: 4px;
 }
 .domain-stat-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -171,8 +171,8 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 .domain-resume-btn {
   display: inline-block;
   padding: 14px 36px;
-  border-radius: 10px;
-  font-weight: 800;
+  border-radius: 6px;
+  font-weight: 700;
   font-size: 15px;
   text-decoration: none;
   letter-spacing: 0.5px;
@@ -182,9 +182,9 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 
 .domain-toc-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 12px;
@@ -198,7 +198,7 @@ const firstLessonSlug = firstLesson?.slug.split('/').pop();
 }
 .domain-nav-btn {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   text-decoration: none;
   padding: 8px 14px;

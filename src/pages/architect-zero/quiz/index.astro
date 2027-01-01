@@ -96,81 +96,82 @@ const SCENARIOS = [
 </div>
 </BaseLayout>
 
-<style>
+<!-- Global: the questions, answers and results are built by script, which scoped styles cannot reach. -->
+<style is:global>
 .quiz-shell { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; min-height: 100vh; }
 .quiz-screen.hidden { display: none !important; }
 
 /* SELECT */
 .quiz-header { text-align: center; margin-bottom: 32px; }
-.quiz-back { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 1px; }
-.quiz-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(32px, 5vw, 52px); letter-spacing: 3px; color: var(--white); margin: 16px 0 8px; }
+.quiz-back { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 1px; }
+.quiz-title { font-family: var(--font-display); font-size: clamp(44px, 6vw, 64px); letter-spacing: 0; color: var(--white); margin: 16px 0 8px; }
 .quiz-subtitle { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
 
 .scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 32px; }
-.scenario-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 6px; transition: all 0.15s; }
+.scenario-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 18px 16px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 6px; transition: all 0.15s; }
 .scenario-card:hover { border-color: var(--electric); background: var(--card); transform: translateY(-2px); }
 .scenario-icon { font-size: 24px; }
 .scenario-label { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.4; }
-.scenario-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+.scenario-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
 
 .quiz-stats-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-.quiz-stat { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; min-width: 80px; }
-.quiz-stat-num { display: block; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 32px; color: var(--electric); letter-spacing: 1px; }
-.quiz-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.quiz-stat { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 20px; min-width: 80px; }
+.quiz-stat-num { display: block; font-family: var(--font-display); font-size: 32px; color: var(--electric); letter-spacing: 0; }
+.quiz-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
 
 /* QUESTION */
 .q-topbar { display: flex; align-items: center; gap: 12px; padding: 16px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
-.q-exit { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: 12px; padding: 6px 12px; cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
+.q-exit { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: 13px; padding: 6px 12px; cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
 .q-exit:hover { border-color: var(--signal); color: var(--signal); }
 .q-progress-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .q-progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .q-progress-fill { height: 100%; background: var(--electric); border-radius: 2px; transition: width 0.3s; }
-.q-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
-.q-score-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--electric); background: var(--electric-dim); border: 1px solid var(--electric-mid); border-radius: 20px; padding: 4px 12px; flex-shrink: 0; }
+.q-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+.q-score-pill { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--electric); background: var(--electric-dim); border: 1px solid var(--electric-mid); border-radius: 20px; padding: 4px 12px; flex-shrink: 0; }
 
 .q-body { }
 .q-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .q-domain-tag, .q-diff-tag, .q-xp-tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
   padding: 2px 8px; border-radius: 4px; letter-spacing: 1px;
 }
 .q-domain-tag { background: var(--electric-dim); color: var(--electric); border: 1px solid var(--electric-mid); }
-.q-diff-tag { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(234, 179, 8, 0.32); }
-.q-xp-tag { background: rgba(16, 185, 129, 0.1); color: var(--mint); border: 1px solid rgba(16, 185, 129, 0.32); }
-.q-scenario-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-bottom: 16px; }
+.q-diff-tag { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(255, 210, 122, 0.32); }
+.q-xp-tag { background: rgba(94, 230, 176, 0.1); color: var(--mint); border: 1px solid rgba(94, 230, 176, 0.32); }
+.q-scenario-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-bottom: 16px; }
 .q-text { font-size: 17px; color: var(--text); line-height: 1.75; font-weight: 500; margin-bottom: 24px; }
 
 .q-options { display: flex; flex-direction: column; gap: 10px; }
-.q-option { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 14px 18px; cursor: pointer; font-size: 14px; color: var(--subtle); line-height: 1.6; text-align: left; transition: all 0.15s; display: flex; align-items: flex-start; gap: 12px; }
+.q-option { background: var(--surface); border: 2px solid var(--border); border-radius: 6px; padding: 14px 18px; cursor: pointer; font-size: 14px; color: var(--subtle); line-height: 1.6; text-align: left; transition: all 0.15s; display: flex; align-items: flex-start; gap: 12px; }
 .q-option:hover { border-color: var(--electric); color: var(--text); background: var(--card); }
-.q-option-letter { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; color: var(--electric); flex-shrink: 0; margin-top: 2px; }
-.q-option.selected { border-color: var(--electric); background: rgba(6, 182, 212, 0.08); color: var(--white); }
+.q-option-letter { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--electric); flex-shrink: 0; margin-top: 2px; }
+.q-option.selected { border-color: var(--electric); background: rgba(127, 196, 255, 0.08); color: var(--white); }
 
 /* EXPLAIN */
-.q-explain-result { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 28px; letter-spacing: 2px; flex: 1; }
+.q-explain-result { font-family: var(--font-display); font-size: 28px; letter-spacing: 0; flex: 1; }
 .q-explain-result.correct { color: var(--mint); }
 .q-explain-result.wrong { color: var(--signal); }
 .q-explain-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 .q-explain-opt { padding: 12px 16px; border-radius: 8px; font-size: 13px; line-height: 1.6; border: 2px solid var(--border); color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
-.q-explain-opt.correct-opt { border-color: var(--mint); background: rgba(16, 185, 129, 0.08); color: var(--text); }
+.q-explain-opt.correct-opt { border-color: var(--mint); background: rgba(94, 230, 176, 0.08); color: var(--text); }
 .q-explain-opt.wrong-opt { border-color: var(--signal); background: var(--signal-dim); color: var(--muted); text-decoration: line-through; opacity: 0.7; }
-.q-explain-box { background: rgba(6, 182, 212, 0.06); border: 1px solid var(--electric-dim); border-left: 3px solid var(--electric); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
-.q-explain-box-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800; letter-spacing: 3px; color: var(--electric); text-transform: uppercase; margin-bottom: 10px; }
+.q-explain-box { background: rgba(127, 196, 255, 0.06); border: 1px solid var(--electric-dim); border-left: 3px solid var(--electric); border-radius: 6px; padding: 18px 20px; margin-bottom: 20px; }
+.q-explain-box-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--electric); text-transform: uppercase; margin-bottom: 10px; }
 .q-explain-box-text { font-size: 14px; color: var(--subtle); line-height: 1.8; }
-.q-next-btn { width: 100%; padding: 14px; background: var(--electric); color: var(--bg-0); border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.15s; }
+.q-next-btn { width: 100%; padding: 14px; background: var(--orange); color: var(--bg-0); border: none; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
 .q-next-btn:hover { filter: brightness(1.1); }
 
 /* RESULTS */
 .results-body { text-align: center; padding: 40px 20px; }
 .results-trophy { font-size: 64px; margin-bottom: 16px; }
-.results-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 40px; letter-spacing: 3px; color: var(--white); margin-bottom: 16px; }
-.results-score { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 72px; color: var(--electric); letter-spacing: 2px; margin-bottom: 8px; }
+.results-title { font-family: var(--font-display); font-size: 40px; letter-spacing: 0; color: var(--white); margin-bottom: 16px; }
+.results-score { font-family: var(--font-display); font-size: 72px; color: var(--electric); letter-spacing: 0; margin-bottom: 8px; }
 .results-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
-.results-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-.results-cell-num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 32px; color: var(--electric); }
-.results-cell-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.results-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+.results-cell-num { font-family: var(--font-display); font-size: 32px; color: var(--electric); }
+.results-cell-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
 .results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-.results-btn-primary { padding: 12px 28px; background: var(--electric); color: #04040a; border: none; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
+.results-btn-primary { padding: 12px 28px; background: var(--orange); color: #060F1F; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
 .results-btn-secondary { padding: 12px 28px; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
 </style>
 
@@ -292,7 +293,7 @@ function selectAnswer(chosen: number) {
   q.options.forEach((opt, i) => {
     const div = document.createElement('div');
     div.className = `q-explain-opt ${i === q.correct ? 'correct-opt' : i === chosen && !isCorrect ? 'wrong-opt' : ''}`;
-    div.innerHTML = `<span style="font-family:monospace;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
+    div.innerHTML = `<span style="font-family:monospace;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
     optsEl.appendChild(div);
   });
 
