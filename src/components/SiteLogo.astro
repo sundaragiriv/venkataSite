@@ -1,0 +1,13 @@
+---
+/** The venkata.info logo: "venkata" in the orange handwriting, ".Info" in the hero headline serif. */
+interface Props { size?: string }
+const { size = '30px' } = Astro.props;
+---
+
+<span class="site-logo" style={`font-size:${size}`}><span class="site-logo-hand">venkata</span><span class="site-logo-serif">.Info</span></span>
+
+<style>
+  .site-logo { display: inline-flex; align-items: baseline; line-height: 1; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .site-logo-hand { font-family: var(--font-hand); font-weight: 700; font-size: 1.12em; color: var(--pencil); text-shadow: 0 0 .5em rgba(255, 161, 74, .45); }
+  .site-logo-serif { margin-left: .08em; font-family: var(--font-display); font-weight: 400; color: var(--text); }
+</style>
