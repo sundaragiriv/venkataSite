@@ -1,4 +1,5 @@
 ---
+import Wordmark from './Wordmark.astro';
 interface Props {
   title?: string;
   showBack?: boolean;
@@ -24,9 +25,7 @@ const {
         {title ? (
           <div class="text-[15px] font-black text-white">{title}</div>
         ) : (
-          <div class="text-[15px] font-display tracking-widest text-white">
-            architectZERO
-          </div>
+          <Wordmark size="20px" />
         )}
         <div class="text-[10px] text-az-muted font-mono" id="header-sub">
           Loading...
